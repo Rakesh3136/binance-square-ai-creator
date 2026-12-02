@@ -20,7 +20,8 @@ class OllamaResponses:
     def __init__(self, *, base_url: str | None = None, timeout: int | None = None):
         self.base_url = (base_url or os.getenv("NIC_OLLAMA_BASE_URL", "http://127.0.0.1:11434/v1")).rstrip("/")
         self.timeout = timeout or int(os.getenv("NIC_OLLAMA_TIMEOUT", "180"))
-        self._sessions: dict[str, list[dict[str, Any]]] = {}\n        self.responses = self
+        self._sessions: dict[str, list[dict[str, Any]]] = {}
+        self.responses = self
 
     def create(self, **kwargs: Any):
         previous_id = kwargs.get("previous_response_id")
