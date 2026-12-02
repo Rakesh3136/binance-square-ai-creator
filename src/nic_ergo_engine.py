@@ -35,7 +35,7 @@ def load_ergo(*, model_id: str | None = None, tokenizer_cls: Any = None, model_c
                 raise RuntimeError("ergo_dependencies_missing_install_requirements_ergo") from exc
             tokenizer_cls = tokenizer_cls or AutoTokenizer
             model_cls = model_cls or AutoModelForCausalLM
-        selected = model_id or os.getenv("NIC_ERGO_MODEL_ID", DEFAULT_MODEL_ID)
+        selected = model_id or os.getenv("NIC_ERGO_LOCAL_MODEL_ID", DEFAULT_MODEL_ID)
         local_only = os.getenv("NIC_ERGO_LOCAL_FILES_ONLY", "false").lower() in {"1", "true", "yes"}
         _tokenizer = tokenizer_cls.from_pretrained(selected, local_files_only=local_only)
         _model = model_cls.from_pretrained(selected, device_map="auto", local_files_only=local_only)
