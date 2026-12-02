@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import math
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Iterable
@@ -232,7 +231,7 @@ def save_checkpoint(model, metrics: dict[str, Any], output: str | Path) -> dict[
 
 def load_checkpoint(path: str | Path):
     torch, _ = _torch()
-    payload = torch.load(Path(path), map_location="cpu", weights_only=False)
+    payload = torch.load(Path(path), map_location="cpu", weights_only=True)
     if payload.get("format") != "NIC-NATIVE-TRANSFORMER-1":
         raise ValueError("unsupported_nic_checkpoint_format")
     model = build_model(NICModelConfig(**payload["config"]))
@@ -253,3 +252,26 @@ def smoke_train() -> dict[str, Any]:
         config=NICModelConfig(d_model=16, nhead=2, num_layers=1, max_seq_len=96),
     )
     return {"model": model, "metrics": metrics}
+
+
+def generate(model, prompt: str, max_new_tokens: int = 80) -> str:
+    """Greedy local generation from a loaded NIC checkpoint; no network calls."""
+    torch, _ = _torch()
+    if max_new_tokens < 1 or max_new_tokens > 256:
+        raise ValueError("max_new_tokens_must_be_between_1_and_256")
+    model.eval()
+    tokens = [BOS] + encode_bytes("Task: " + prompt.strip() + "\\nAnswer: ") + [SEP]
+    tokens = tokens[-model.config.max_seq_len:]
+    with torch.no_grad():
+        for _ in range(max_new_tokens):
+            context = tokens[-model.config.max_seq_len:]
+            logits = model(torch.tensor([context], dtype=torch.long))
+            next_token = int(torch.argmax(logits[0, -1]).item())
+            if next_token == EOS:
+                break
+            if next_token <= 255:
+                tokens.append(next_token)
+            else:
+                break
+    answer_start = tokens.index(SEP) + 1 if SEP in tokens else len(tokens)
+    return decode_bytes(tokens[answer_start:])
