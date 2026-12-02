@@ -10,6 +10,8 @@ import os
 import uuid
 import urllib.error
 import urllib.request
+from urllib.parse import urlsplit
+import ipaddress
 from types import SimpleNamespace
 from typing import Any
 
@@ -19,6 +21,14 @@ class OllamaResponses:
 
     def __init__(self, *, base_url: str | None = None, timeout: int | None = None):
         self.base_url = (base_url or os.getenv("NIC_OLLAMA_BASE_URL", "http://127.0.0.1:11434/v1")).rstrip("/")
+        parsed = urlsplit(self.base_url)
+        host = parsed.hostname or ""
+        try:
+            is_loopback = ipaddress.ip_address(host).is_loopback
+        except ValueError:
+            is_loopback = host.lower() == "localhost"
+        if parsed.scheme != "http" or not is_loopback or parsed.username or parsed.password or parsed.query or parsed.fragment:
+            raise ValueError("ollama_endpoint_must_be_local_loopback_http")
         self.timeout = timeout or int(os.getenv("NIC_OLLAMA_TIMEOUT", "180"))
         self._sessions: dict[str, list[dict[str, Any]]] = {}
         self.responses = self
