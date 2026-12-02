@@ -269,7 +269,7 @@ def generate(model, prompt: str, max_new_tokens: int = 80) -> str:
     if max_new_tokens < 1 or max_new_tokens > 256:
         raise ValueError("max_new_tokens_must_be_between_1_and_256")
     model.eval()
-    tokens = [BOS] + encode_bytes("Task: " + prompt.strip() + "\\nAnswer: ") + [SEP]
+    tokens = [BOS] + encode_bytes("Task: " + prompt.strip() + "\nAnswer: ") + [SEP]
     tokens = tokens[-model.config.max_seq_len:]
     with torch.no_grad():
         for _ in range(max_new_tokens):
