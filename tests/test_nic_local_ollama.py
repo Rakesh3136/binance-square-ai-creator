@@ -38,7 +38,7 @@ class OllamaResponsesTests(unittest.TestCase):
         urlopen.side_effect = [
             FakeHTTPResponse({"choices": [{"message": {"content": "", "tool_calls": [{
                 "id": "call_1", "type": "function",
-                "function": {"name": "get_nic_skill", "arguments": '{"name":"research'}},
+                "function": {"name": "get_nic_skill", "arguments": '{"name":"research"}'},
             }]}}]}),
             FakeHTTPResponse({"choices": [{"message": {"content": "Done"}}]}),
         ]
