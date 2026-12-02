@@ -1,0 +1,42 @@
+name: NIC Open Agent Skills Tests
+
+on:
+  pull_request:
+    paths:
+      - "src/nic_skills.py"
+      - "skills/**"
+      - "tests/test_nic_skills.py"
+      - ".github/workflows/nic-open-agent-skills.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/nic_skills.py"
+      - "skills/**"
+      - "tests/test_nic_skills.py"
+      - ".github/workflows/nic-open-agent-skills.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  skills-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile skills loader and tests
+        run: python -m py_compile src/nic_skills.py tests/test_nic_skills.py
+      - name: Run NIC skills tests
+        run: python -m unittest discover -s tests -p "test_nic_skills.py" -v
+      - name: Validate bundled skill manifests
+        run: |
+          python - <<'PY'
+          from src.nic_skills import discover_skills
+          skills = discover_skills("skills")
+          expected = {"research", "code-review", "creator-research"}
+          actual = {skill.name for skill in skills}
+          assert expected <= actual, f"Missing skills: {expected - actual}"
+          print(f"Validated {len(skills)} skills: {', '.join(sorted(actual))}")
+          PY
