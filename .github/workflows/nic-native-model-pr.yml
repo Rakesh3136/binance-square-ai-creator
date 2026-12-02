@@ -1,0 +1,39 @@
+name: NIC Native Model Prototype
+on:
+  pull_request:
+    paths:
+      - 'src/nic_native_model.py'
+      - 'scripts/train_nic_native_model.py'
+      - 'tests/test_nic_native_model.py'
+      - 'requirements-native-model.txt'
+      - '.github/workflows/nic-native-model-pr.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'src/nic_native_model.py'
+      - 'scripts/train_nic_native_model.py'
+      - 'tests/test_nic_native_model.py'
+      - 'requirements-native-model.txt'
+      - '.github/workflows/nic-native-model-pr.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cpu-prototype:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test runner
+        run: python -m pip install pytest
+      - name: Install CPU-only PyTorch
+        run: python -m pip install --index-url https://download.pytorch.org/whl/cpu -r requirements-native-model.txt
+      - name: Compile native model and CLI
+        run: python -m py_compile src/nic_native_model.py scripts/train_nic_native_model.py
+      - name: Test from-scratch training, checkpoint, and safety gates
+        run: python -m pytest -q tests/test_nic_native_model.py
