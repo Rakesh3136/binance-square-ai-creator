@@ -64,3 +64,26 @@ Important limits:
 - Ergo is open-weight under Amazon's custom Amazon Ergo Open-Weights License, not an OSI-approved permissive software license. Review the license and Acceptable Use Policy before redistribution or commercial deployment.
 
 Official references: [Amazon Ergo model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html), [license](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html), [pricing](https://aws.amazon.com/products/ergo/pricing/).
+
+## Ergo source code integrated into the NIC repository
+
+NIC now also carries an attributed snapshot of the upstream Hugging Face
+Transformers Ergo implementation under `vendor/transformers_ergo_v5_25_0/`
+(configuration, tokenizer, model implementation, modular source, and package
+initializer). Its upstream Apache-2.0 license and exact source tag/commit are
+included beside the files. NIC's runtime adapter is `src/nic_ergo_engine.py`;
+it uses the supported Transformers API rather than trying to run vendored
+internal modules outside their parent library.
+
+For a self-hosted Ergo runtime, install `requirements-ergo.txt` on a separate
+compatible GPU host, install a matching PyTorch/CUDA build, and set
+`NIC_ENABLE_LOCAL_ERGO=1`. The Hugging Face model ID is configured with
+`NIC_ERGO_LOCAL_MODEL_ID=Amazon-FMR/Ergo`; this is deliberately distinct
+from the Bedrock profile variable `NIC_ERGO_MODEL_ID`. The model is text-only
+and the MXFP4 weights are approximately 626 GB. Do not enable model download
+or start inference until the owner has approved the hardware, storage, and
+any associated costs. The local engine is not wired into the Cloudflare
+Worker runtime, which cannot host the model weights.
+
+Model weights remain external at https://huggingface.co/Amazon-FMR/Ergo and
+are licensed separately under Amazon's Amazon Ergo Open-Weights License.
