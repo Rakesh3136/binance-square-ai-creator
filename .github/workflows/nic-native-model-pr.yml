@@ -35,5 +35,7 @@ jobs:
         run: python -m pip install --index-url https://download.pytorch.org/whl/cpu -r requirements-native-model.txt
       - name: Compile native model and CLI
         run: python -m py_compile src/nic_native_model.py scripts/train_nic_native_model.py
+      - name: Verify training CLI imports without a dataset or provider
+        run: python scripts/train_nic_native_model.py --help
       - name: Test from-scratch training, checkpoint, and safety gates
         run: python -m pytest -q tests/test_nic_native_model.py
