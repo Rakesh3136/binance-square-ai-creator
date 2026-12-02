@@ -14,7 +14,9 @@ SPEC.loader.exec_module(m)
 def valid_rows(count, prefix):
     return [
         {"example_id": f"{prefix}-{i}", "source_group": f"{prefix}-group-{i}",
-         "input": f"Question {i}", "target": f"Answer {i}"}
+         "input": f"Question {i}", "target": f"Answer {i}",
+         "created_at": "2026-12-01T00:00:00+00:00",
+         "evidence_digest": "a" * 64, "label": "REVISE"}
         for i in range(count)
     ]
 
@@ -22,7 +24,8 @@ def valid_rows(count, prefix):
 def valid_report(train_count=100, eval_count=25):
     return {
         "status": "DATASET_READY_FOR_REVIEW",
-        "summary": {"split_group_overlap": False, "train": train_count, "evaluation": eval_count},
+        "summary": {"split_group_overlap": False, "train": train_count,
+                    "evaluation": eval_count, "accepted": train_count + eval_count},
         "guardrails": {
             "fine_tuning_performed": False,
             "trade_authorized": False,
@@ -66,6 +69,7 @@ def test_native_transformer_trains_saves_and_reloads(tmp_path):
     assert saved["sha256"]
     assert payload["training_provenance"]["external_model_used"] is False
     assert loaded.config.d_model == 16
+    assert isinstance(m.generate(loaded, "greet", max_new_tokens=3), str)
 
 
 def test_tokenizer_round_trip_utf8():
