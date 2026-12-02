@@ -6,6 +6,7 @@ on:
       - "src/nic_agent_registry.py"
       - "src/nic_ergo_engine.py"
       - "src/nic_skills.py"
+      - "src/nic_assistant_chat.py"
       - "tests/test_nic_ergo_engine.py"
       - "tests/test_nic_skills.py"
       - "requirements-ergo.txt"
@@ -41,7 +42,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile registry, Ergo adapter, skills loader, and tests
-        run: python -m py_compile src/nic_agent_registry.py src/test_nic_agent_registry.py src/test_nic_dashboard_registry.py src/nic_ergo_engine.py tests/test_nic_ergo_engine.py src/nic_skills.py tests/test_nic_skills.py
+        run: python -m py_compile src/nic_agent_registry.py src/test_nic_agent_registry.py src/test_nic_dashboard_registry.py src/nic_ergo_engine.py tests/test_nic_ergo_engine.py src/nic_skills.py src/nic_assistant_chat.py tests/test_nic_skills.py
       - name: Verify registry, dashboard, Ergo adapter, and skills loader
         run: python -m unittest -v src.test_nic_agent_registry src.test_nic_dashboard_registry tests.test_nic_ergo_engine
       - name: Test dynamic NIC Agent Skills
