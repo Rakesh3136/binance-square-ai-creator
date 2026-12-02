@@ -25,6 +25,10 @@ does not require Anthropic credentials or paid inference. The public upstream
 projects are [Claude Agent SDK for Python](https://github.com/anthropics/claude-agent-sdk-python)
 and [Anthropic Skills](https://github.com/anthropics/skills).
 
+## Local-first chat inference
+
+NIC chat now supports an explicit local-only Ollama provider. Set `NIC_CHAT_PROVIDER=ollama` and `NIC_CHAT_MODEL=qwen3:8b` on the machine running the chat service after installing Ollama and pulling the model. If the local runtime is unavailable, chat fails clearly; it never silently falls back to a paid hosted model. Existing OpenAI chat behavior remains the default when the provider setting is omitted. See [Local-First Chat](docs/LOCAL_FIRST_CHAT.md) for setup and resource notes.
+
 ## Live specialist research tools
 
 Task-scoped NIC specialists can use two bounded public-data connectors:
