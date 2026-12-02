@@ -144,6 +144,15 @@ def _validate_dataset(train_rows, eval_rows, report):
             raise ValueError("malformed_distillation_example")
     if summary.get("train") != len(train_rows) or summary.get("evaluation") != len(eval_rows):
         raise ValueError("dataset_report_count_mismatch")
+    if summary.get("accepted") != len(train_rows) + len(eval_rows):
+        raise ValueError("dataset_report_accepted_count_mismatch")
+    for row in train_rows + eval_rows:
+        if not isinstance(row.get("created_at"), str) or not row["created_at"].strip():
+            raise ValueError("missing_example_timestamp")
+        if not isinstance(row.get("evidence_digest"), str) or len(row["evidence_digest"]) != 64:
+            raise ValueError("missing_evidence_digest")
+        if not isinstance(row.get("label"), str) or not row["label"].strip():
+            raise ValueError("missing_reviewed_label")
 
 
 def train_model(
