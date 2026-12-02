@@ -17,6 +17,7 @@ from src.nic_control_gate import ControlGate
 from src.nic_tool_registry import ToolExecutionError, execute_tool, tool_catalog
 from src.nic_dynamic_agent_runtime import run_specialist, capability_catalog, CAPABILITY_TOOLS
 from src.nic_skills import load_skill, skill_catalog
+from src.nic_local_ollama import OllamaResponses
 
 SYSTEM_INSTRUCTIONS = """You are NIC's creator-workflow assistant.
 NIC's primary mission is original, high-quality Binance Square content that can
@@ -120,10 +121,17 @@ def advisor_reply(message: str, history: list[dict[str, str]] | None = None, *,
         if isinstance(content, str) and content.strip():
             normalized.append({"role": item["role"], "content": content[:6000]})
     normalized.append({"role": "user", "content": message.strip()[:12000]})
+    selected_provider = os.getenv("NIC_CHAT_PROVIDER", "openai").strip().lower()
+    selected_model = model or os.getenv("NIC_CHAT_MODEL", "qwen3:8b" if selected_provider == "ollama" else "gpt-4.1-mini")
     if client is None:
-        from openai import OpenAI
-        client = OpenAI()
-    selected_model = model or os.getenv("NIC_CHAT_MODEL", "gpt-4.1-mini")
+        if selected_provider == "ollama":
+            # Local-only adapter: no hosted fallback if the local runtime is unavailable.
+            client = OllamaResponses()
+        elif selected_provider == "openai":
+            from openai import OpenAI
+            client = OpenAI()
+        else:
+            raise RuntimeError("unsupported_nic_chat_provider")
     tools = _model_tool_definitions() if max_tool_calls else None
     response = client.responses.create(
         model=selected_model,
