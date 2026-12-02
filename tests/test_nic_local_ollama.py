@@ -63,6 +63,16 @@ class OllamaResponsesTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "conversation_state_missing"):
             adapter.create(previous_response_id="missing", input=[])
 
+    def test_remote_endpoint_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "must_be_local_loopback"):
+            OllamaResponses(base_url="https://example.com/v1")
+
+    def test_loopback_endpoint_is_accepted(self):
+        self.assertEqual(
+            OllamaResponses(base_url="http://127.0.0.1:11434/v1").base_url,
+            "http://127.0.0.1:11434/v1",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
