@@ -24,9 +24,16 @@ OpenAI, Anthropic, NVIDIA, Bedrock, or another hosted inference provider.
    NIC_OLLAMA_TIMEOUT=180
    ```
 
-4. Restart the NIC chat service and test a normal chat request plus a read-only
-   tool call. Keep Ollama bound to loopback unless a separately secured private
-   network deployment is deliberately configured.
+4. From the repository root, run NIC's real local-inference smoke test:
+
+   ```sh
+   python scripts/nic_ollama_smoke_test.py
+   ```
+
+   A successful result proves the NIC chat orchestrator received a reply from
+   the configured local Ollama model. It does not prove tool calling, publishing,
+   reward attribution, or production deployment.
+5. Keep Ollama bound to loopback. Remote endpoints are rejected by the adapter.
 
 ## Safety and fallback behavior
 
