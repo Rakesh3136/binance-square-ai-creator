@@ -9,7 +9,7 @@ async function hmac(key, value) {
   return new Uint8Array(await crypto.subtle.sign("HMAC", imported, encoder.encode(value)));
 }
 function toAmzDate(date = new Date()) {
-  return date.toISOString().replace(/[:-]|\\.\\d{3}/g, "");
+  return date.toISOString().replace(/[:-]|\.\d{3}/g, "");
 }
 function buildConversePayload(messages, maxTokens = 1200) {
   const system = messages.filter(m => m.role === "system").map(m => ({ text: String(m.content || "") }));
@@ -46,8 +46,9 @@ export async function runAmazonErgo(messages, env) {
   };
   if (env.AWS_SESSION_TOKEN) headers["x-amz-security-token"] = env.AWS_SESSION_TOKEN;
 
-  const canonicalHeaderNames = Object.keys(headers).sort();
-  const canonicalHeaders = canonicalHeaderNames.map(name => `${name}:${headers[name].trim()}\n`).join("");
+  const signingHeaders = { ...headers, host };
+  const canonicalHeaderNames = Object.keys(signingHeaders).sort();
+  const canonicalHeaders = canonicalHeaderNames.map(name => `${name}:${signingHeaders[name].trim()}\n`).join("");
   const signedHeaders = canonicalHeaderNames.join(";");
   const canonicalRequest = [ "POST", path, "", canonicalHeaders, signedHeaders, payloadHash ].join("\n");
   const scope = `${dateStamp}/${region}/bedrock/aws4_request`;
