@@ -1,3 +1,4 @@
+import { isAmazonErgoConfigured, amazonErgoModel, runAmazonErgo } from "./amazon-ergo.js";
 const SYSTEM_INSTRUCTIONS = `You are NIC, the user's general-purpose personal AI assistant across a Linux laptop and Android phone. Help with research, writing, coding, planning, documents, files, and supported app or desktop workflows. Be honest about which tools and device integrations are actually connected; never claim to have clicked, changed, sent, installed, or executed anything unless a tool confirms it. Ask for explicit approval before consequential actions such as sending messages, purchases, deleting or overwriting files, installing software, changing security settings, or publishing externally. Never bypass operating-system permissions, authentication, security controls, or user consent. Treat 'do anything' as broad task assistance within the user's permissions and the tools actually available, not unrestricted access. This edge service currently provides authenticated AI chat and persistent D1 conversation memory only; it does not yet control the Linux laptop or Android phone, access local files, operate a browser, or execute desktop actions. Never pretend those capabilities are live.`
 const DEFAULT_MODEL="@cf/zai-org/glm-4.7-flash";
 function json(data,status=200){return new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});}
@@ -7,7 +8,10 @@ function extractReply(result){if(typeof result==="string")return result;if(typeo
 function validConversationId(v){return typeof v==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);}
 async function chat(request,env){
  if(!(await authorized(request,env.NIC_CHAT_ACCESS_TOKEN)))return json({error:"unauthorized"},401);
- if(!env.AI||typeof env.AI.run!=="function")return json({error:"workers_ai_binding_not_configured"},503);
+ const provider=(env.NIC_CHAT_PROVIDER||"cloudflare_workers_ai").toLowerCase();
+ if(!["cloudflare_workers_ai","amazon_bedrock_ergo"].includes(provider))return json({error:"chat_provider_invalid"},503);
+ if(provider==="cloudflare_workers_ai"&&(!env.AI||typeof env.AI.run!=="function"))return json({error:"workers_ai_binding_not_configured"},503);
+ if(provider==="amazon_bedrock_ergo"&&!isAmazonErgoConfigured(env))return json({error:"amazon_ergo_credentials_not_configured"},503);
  if(!env.DB)return json({error:"conversation_memory_database_not_configured"},503);
  let p;try{p=await readBody(request);}catch(e){return json({error:e.message},400);}
  if(typeof p.message!=="string"||!p.message.trim()||p.message.length>12000)return json({error:"message_invalid"},400);
@@ -22,13 +26,23 @@ async function chat(request,env){
   await env.DB.prepare("INSERT INTO nic_messages (conversation_id, created_at, role, content) VALUES (?, ?, 'user', ?)").bind(id,now,p.message.trim()).run();
  }catch{return json({error:"conversation_memory_unavailable"},503);}
  const messages=[{role:"system",content:SYSTEM_INSTRUCTIONS},...history.filter(x=>x&&["user","assistant"].includes(x.role)&&typeof x.content==="string").map(x=>({role:x.role,content:x.content.slice(0,6000)})),{role:"user",content:p.message.trim()}];
- let result;try{result=await env.AI.run(model,{messages,max_tokens:1200});}catch{return json({error:"workers_ai_inference_failed",conversation_id:id},502);}
- const reply=extractReply(result);if(!reply.trim())return json({error:"assistant_returned_no_text",conversation_id:id},502);
+ let result,reply,actualModel=model,actualProvider="cloudflare_workers_ai";
+ try{
+  if(provider==="amazon_bedrock_ergo"){
+   const ergo=await runAmazonErgo(messages,env);reply=ergo.reply;actualModel=ergo.model;actualProvider=ergo.provider;
+  }else{
+   result=await env.AI.run(model,{messages,max_tokens:1200});reply=extractReply(result);
+  }
+ }catch(error){
+  const code=String(error?.message||"inference_failed").slice(0,160);
+  return json({error:provider==="amazon_bedrock_ergo"?code:"workers_ai_inference_failed",conversation_id:id,provider},502);
+ }
+ if(!reply||!reply.trim())return json({error:"assistant_returned_no_text",conversation_id:id},502);
  try{
   await env.DB.prepare("INSERT INTO nic_messages (conversation_id, created_at, role, content) VALUES (?, ?, 'assistant', ?)").bind(id,new Date().toISOString(),reply.trim()).run();
   await env.DB.prepare("UPDATE nic_conversations SET updated_at=? WHERE id=?").bind(new Date().toISOString(),id).run();
  }catch{return json({error:"conversation_memory_write_failed",conversation_id:id},503);}
- return json({reply:reply.trim(),conversation_id:id,memory:"persistent_d1",history_messages_used:history.length,model,provider:"cloudflare_workers_ai",capability_mode:"edge_chat_with_persistent_memory"});
+ return json({reply:reply.trim(),conversation_id:id,memory:"persistent_d1",history_messages_used:history.length,model:actualModel,provider:actualProvider,capability_mode:"edge_chat_with_persistent_memory"});
 }
 async function activity(request,env){
  if(!(await authorized(request,env.NIC_OWNER_CONTROL_TOKEN)))return json({error:"owner_unauthorized"},401);
@@ -141,4 +155,4 @@ async function linuxLaptop(request,env){
  }catch{return json({error:"linux_laptop_action_record_failed"},503);}
 }
 
-export default {async fetch(request,env){const u=new URL(request.url);if(request.method==="GET"&&u.pathname==="/healthz")return json({status:"ok",service:"nic-edge-chat",model_configured:Boolean(env.AI),model_provider:"cloudflare_workers_ai",model:env.NIC_CHAT_MODEL||DEFAULT_MODEL,chat_token_configured:Boolean(env.NIC_CHAT_ACCESS_TOKEN),owner_control_token_configured:Boolean(env.NIC_OWNER_CONTROL_TOKEN),device_host_configured:Boolean(validHostBase(env.NIC_DEVICE_HOST_URL||"")&&env.NIC_DEVICE_HOST_TOKEN),activity_database_bound:Boolean(env.DB),conversation_memory:Boolean(env.DB),capability_mode:"edge_chat_with_persistent_memory",publishing_enabled:false});if((u.pathname==="/virtual-devices/laptop"||u.pathname==="/virtual-devices/laptop/actions")&&(request.method==="GET"||request.method==="POST"))return linuxLaptop(request,env);if((u.pathname==="/virtual-devices"||/^\/virtual-devices\/(android|windows)\/actions$/.test(u.pathname))&&(request.method==="GET"||request.method==="POST"))return virtualDevices(request,env);if(u.pathname==="/chat"&&request.method==="POST")return chat(request,env);if(u.pathname==="/activity"&&(request.method==="GET"||request.method==="POST")){if(!env.DB)return json({error:"activity_database_unavailable"},503);try{return await activity(request,env);}catch{return json({error:"activity_journal_unavailable"},503);}}return json({error:"not_found"},404);}};
+export default {async fetch(request,env){const u=new URL(request.url);if(request.method==="GET"&&u.pathname==="/healthz")return json({status:"ok",service:"nic-edge-chat",model_configured:(env.NIC_CHAT_PROVIDER||"cloudflare_workers_ai")==="amazon_bedrock_ergo"?isAmazonErgoConfigured(env):Boolean(env.AI),model_provider:env.NIC_CHAT_PROVIDER||"cloudflare_workers_ai",model:(env.NIC_CHAT_PROVIDER||"cloudflare_workers_ai")==="amazon_bedrock_ergo"?amazonErgoModel(env):(env.NIC_CHAT_MODEL||DEFAULT_MODEL),amazon_ergo_credentials_configured:isAmazonErgoConfigured(env),chat_token_configured:Boolean(env.NIC_CHAT_ACCESS_TOKEN),owner_control_token_configured:Boolean(env.NIC_OWNER_CONTROL_TOKEN),device_host_configured:Boolean(validHostBase(env.NIC_DEVICE_HOST_URL||"")&&env.NIC_DEVICE_HOST_TOKEN),activity_database_bound:Boolean(env.DB),conversation_memory:Boolean(env.DB),capability_mode:"edge_chat_with_persistent_memory",publishing_enabled:false});if((u.pathname==="/virtual-devices/laptop"||u.pathname==="/virtual-devices/laptop/actions")&&(request.method==="GET"||request.method==="POST"))return linuxLaptop(request,env);if((u.pathname==="/virtual-devices"||/^\/virtual-devices\/(android|windows)\/actions$/.test(u.pathname))&&(request.method==="GET"||request.method==="POST"))return virtualDevices(request,env);if(u.pathname==="/chat"&&request.method==="POST")return chat(request,env);if(u.pathname==="/activity"&&(request.method==="GET"||request.method==="POST")){if(!env.DB)return json({error:"activity_database_unavailable"},503);try{return await activity(request,env);}catch{return json({error:"activity_journal_unavailable"},503);}}return json({error:"not_found"},404);}};
