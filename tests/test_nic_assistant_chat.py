@@ -39,6 +39,19 @@ class FakeToolClient:
         self.responses = FakeToolResponses()
 
 class NICAssistantChatTests(unittest.TestCase):
+    def test_explicit_ollama_provider_uses_local_adapter(self):
+        fake = FakeClient("Local model response.")
+        with patch.dict("os.environ", {"NIC_CHAT_PROVIDER": "ollama", "NIC_CHAT_MODEL": "qwen3:8b"}):
+            with patch("src.nic_assistant_chat.OllamaResponses", return_value=fake) as local:
+                result = advisor_reply("Hello NIC")
+        self.assertEqual(result, "Local model response.")
+        local.assert_called_once_with()
+
+    def test_unknown_provider_is_rejected_without_hosted_fallback(self):
+        with patch.dict("os.environ", {"NIC_CHAT_PROVIDER": "unknown-provider"}):
+            with self.assertRaisesRegex(RuntimeError, "unsupported_nic_chat_provider"):
+                advisor_reply("Hello NIC")
+
     def test_reply_uses_creator_mission_and_returns_text(self):
         client = FakeClient()
         result = advisor_reply("Help improve this post", client=client, model="test-model")
