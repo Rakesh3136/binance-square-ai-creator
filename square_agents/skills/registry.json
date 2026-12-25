@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "product": "Binance Square AI Agent Network",
+  "operating_mode": "controlled",
+  "status": "foundation_contracts",
+  "agents": [
+    {
+      "id": "orchestrator",
+      "name": "Master Orchestrator",
+      "skills": [
+        "task-routing",
+        "permission-check",
+        "audit-trail"
+      ],
+      "status": "contract_only"
+    },
+    {
+      "id": "researcher",
+      "name": "Context & Research Agent",
+      "skills": [
+        "context-search",
+        "news-discovery",
+        "source-verification"
+      ],
+      "status": "contract_only"
+    },
+    {
+      "id": "market_analyst",
+      "name": "Market Analyst",
+      "skills": [
+        "market-snapshot",
+        "technical-context",
+        "market-regime"
+      ],
+      "status": "contract_only"
+    },
+    {
+      "id": "signal_analyst",
+      "name": "Signal Analyst",
+      "skills": [
+        "signal-hypothesis",
+        "entry-invalidation",
+        "signal-review"
+      ],
+      "status": "contract_only"
+    },
+    {
+      "id": "trade_risk",
+      "name": "Trade & Risk Agent",
+      "skills": [
+        "position-sizing-review",
+        "risk-limits",
+        "demo-order-plan"
+      ],
+      "status": "contract_only"
+    },
+    {
+      "id": "editor",
+      "name": "Article & Editorial Agent",
+      "skills": [
+        "article-draft",
+        "fact-check",
+        "originality-review"
+      ],
+      "status": "contract_only"
+    },
+    {
+      "id": "engagement",
+      "name": "Creator Engagement Agent",
+      "skills": [
+        "creator-discovery",
+        "reply-draft",
+        "comment-context"
+      ],
+      "status": "contract_only"
+    },
+    {
+      "id": "community",
+      "name": "Community Agent",
+      "skills": [
+        "poll-draft",
+        "debate-draft",
+        "discussion-summary"
+      ],
+      "status": "contract_only"
+    },
+    {
+      "id": "learning",
+      "name": "Performance & Learning Agent",
+      "skills": [
+        "outcome-capture",
+        "experiment-review",
+        "approved-lessons"
+      ],
+      "status": "contract_only"
+    }
+  ],
+  "action_classes": {
+    "read_only": [
+      "search_context",
+      "read_public_market_data",
+      "read_public_square_content",
+      "read_account_readonly"
+    ],
+    "draft_only": [
+      "draft_article",
+      "draft_reply",
+      "draft_poll",
+      "draft_debate_response",
+      "draft_trade_signal"
+    ],
+    "owner_approval": [
+      "publish_post",
+      "publish_reply",
+      "publish_poll",
+      "publish_comment",
+      "place_spot_order",
+      "cancel_spot_order"
+    ],
+    "always_blocked": [
+      "withdraw",
+      "transfer",
+      "change_security_settings",
+      "create_api_key",
+      "enable_margin",
+      "place_margin_order",
+      "place_futures_order",
+      "delete_account",
+      "fake_engagement",
+      "spam_engagement",
+      "impersonate_creator"
+    ]
+  },
+  "notes": [
+    "Registry entries are role contracts, not proof of executable or model-backed agents.",
+    "Every public side effect requires owner approval in this foundation milestone.",
+    "Live trading is disabled by default; use demo/testnet first.",
+    "External executors must consume exact-payload approval through the existing ControlGate."
+  ]
+}
