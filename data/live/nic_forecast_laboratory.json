@@ -1,19 +1,19 @@
 {
   "schema": "NIC-FORECAST-LAB-2.0",
-  "generated_at": "2026-12-27T01:58:04.851577+00:00",
+  "generated_at": "2026-12-27T06:16:22.363152+00:00",
   "results": [
     {
       "status": "READY",
-      "symbol": "TAO",
-      "regime": "TREND_UP",
+      "symbol": "BIGTIME",
+      "regime": "TREND_UP_EXTENDED",
       "current_features": {
         "trend": 1,
-        "momentum": 1.5393073117097256,
-        "rsi": 69.52054794520541,
-        "volume_ratio": 0.5111711457271897,
-        "distance_ema20": 2.4017440560997194,
-        "range_position": 0.6965174129353225,
-        "price": 184.7
+        "momentum": 40.54054054054055,
+        "rsi": 78.3216783216783,
+        "volume_ratio": 1.079542694771207,
+        "distance_ema20": 18.941111613903306,
+        "range_position": 0.3453093812375251,
+        "price": 0.00572
       },
       "hypotheses": {
         "BULLISH": {
@@ -21,18 +21,126 @@
           "forward": {
             "6": {
               "samples": 80,
-              "hit_rate": 0.4,
-              "mean_signed_return": -0.1288
+              "hit_rate": 0.2375,
+              "mean_signed_return": -2.3702
             },
             "12": {
               "samples": 80,
-              "hit_rate": 0.375,
-              "mean_signed_return": -0.1518
+              "hit_rate": 0.2,
+              "mean_signed_return": -4.4464
             },
             "24": {
               "samples": 80,
-              "hit_rate": 0.45,
-              "mean_signed_return": 0.3386
+              "hit_rate": 0.2125,
+              "mean_signed_return": -4.0304
+            },
+            "predictivity": {
+              "minimum_events": 30,
+              "audits": [
+                {
+                  "feature": "trend_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4748,
+                    "mean_signed_return": 0.5381
+                  },
+                  "conditional": {
+                    "samples": 249,
+                    "hit_rate": 0.4096,
+                    "mean_signed_return": -1.258
+                  },
+                  "lift": -0.0652,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "momentum_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4748,
+                    "mean_signed_return": 0.5381
+                  },
+                  "conditional": {
+                    "samples": 282,
+                    "hit_rate": 0.4149,
+                    "mean_signed_return": 0.1007
+                  },
+                  "lift": -0.0599,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "volume_expansion",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4748,
+                    "mean_signed_return": 0.5381
+                  },
+                  "conditional": {
+                    "samples": 141,
+                    "hit_rate": 0.4752,
+                    "mean_signed_return": 0.7747
+                  },
+                  "lift": 0.0004,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "rsi_not_extreme",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4748,
+                    "mean_signed_return": 0.5381
+                  },
+                  "conditional": {
+                    "samples": 523,
+                    "hit_rate": 0.5067,
+                    "mean_signed_return": 1.2019
+                  },
+                  "lift": 0.0319,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "near_ema20",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4748,
+                    "mean_signed_return": 0.5381
+                  },
+                  "conditional": {
+                    "samples": 535,
+                    "hit_rate": 0.4841,
+                    "mean_signed_return": 0.8947
+                  },
+                  "lift": 0.0093,
+                  "eligible": true,
+                  "predictive": false
+                }
+              ],
+              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
+              "trusted_features": [],
+              "candidate_features": []
+            }
+          }
+        },
+        "BEARISH": {
+          "analogues": 80,
+          "forward": {
+            "6": {
+              "samples": 80,
+              "hit_rate": 0.725,
+              "mean_signed_return": 2.3702
+            },
+            "12": {
+              "samples": 80,
+              "hit_rate": 0.7875,
+              "mean_signed_return": 4.4464
+            },
+            "24": {
+              "samples": 80,
+              "hit_rate": 0.75,
+              "mean_signed_return": 4.0304
             },
             "predictivity": {
               "minimum_events": 30,
@@ -42,14 +150,14 @@
                   "base": {
                     "samples": 575,
                     "hit_rate": 0.4922,
-                    "mean_signed_return": 0.0389
+                    "mean_signed_return": -0.5381
                   },
                   "conditional": {
-                    "samples": 277,
-                    "hit_rate": 0.4657,
-                    "mean_signed_return": 0.7567
+                    "samples": 326,
+                    "hit_rate": 0.4294,
+                    "mean_signed_return": -1.91
                   },
-                  "lift": -0.0265,
+                  "lift": -0.0628,
                   "eligible": true,
                   "predictive": false
                 },
@@ -58,14 +166,14 @@
                   "base": {
                     "samples": 575,
                     "hit_rate": 0.4922,
-                    "mean_signed_return": 0.0389
+                    "mean_signed_return": -0.5381
                   },
                   "conditional": {
-                    "samples": 288,
-                    "hit_rate": 0.5035,
-                    "mean_signed_return": 0.0615
+                    "samples": 269,
+                    "hit_rate": 0.4461,
+                    "mean_signed_return": -0.9685
                   },
-                  "lift": 0.0113,
+                  "lift": -0.0461,
                   "eligible": true,
                   "predictive": false
                 },
@@ -74,14 +182,14 @@
                   "base": {
                     "samples": 575,
                     "hit_rate": 0.4922,
-                    "mean_signed_return": 0.0389
+                    "mean_signed_return": -0.5381
                   },
                   "conditional": {
-                    "samples": 163,
-                    "hit_rate": 0.4417,
-                    "mean_signed_return": -0.4221
+                    "samples": 141,
+                    "hit_rate": 0.5106,
+                    "mean_signed_return": -0.7747
                   },
-                  "lift": -0.0505,
+                  "lift": 0.0184,
                   "eligible": true,
                   "predictive": false
                 },
@@ -90,14 +198,14 @@
                   "base": {
                     "samples": 575,
                     "hit_rate": 0.4922,
-                    "mean_signed_return": 0.0389
+                    "mean_signed_return": -0.5381
                   },
                   "conditional": {
-                    "samples": 504,
-                    "hit_rate": 0.498,
-                    "mean_signed_return": 0.046
+                    "samples": 499,
+                    "hit_rate": 0.507,
+                    "mean_signed_return": -0.3685
                   },
-                  "lift": 0.0058,
+                  "lift": 0.0148,
                   "eligible": true,
                   "predictive": false
                 },
@@ -106,14 +214,1390 @@
                   "base": {
                     "samples": 575,
                     "hit_rate": 0.4922,
-                    "mean_signed_return": 0.0389
+                    "mean_signed_return": -0.5381
                   },
                   "conditional": {
-                    "samples": 556,
-                    "hit_rate": 0.4874,
-                    "mean_signed_return": -0.016
+                    "samples": 535,
+                    "hit_rate": 0.4804,
+                    "mean_signed_return": -0.8947
                   },
-                  "lift": -0.0048,
+                  "lift": -0.0118,
+                  "eligible": true,
+                  "predictive": false
+                }
+              ],
+              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
+              "trusted_features": [],
+              "candidate_features": []
+            }
+          }
+        }
+      },
+      "decision": "BEARISH",
+      "decision_rule": "WAIT unless competing sides separate by >5pp average analogue hit rate; historical feature audits are exploratory associations, not out-of-sample proof.",
+      "as_of": "2026-12-27T06:00:00+00:00",
+      "market_data_provenance": {
+        "provider": "Binance Spot Market Data API",
+        "endpoint": "https://data-api.binance.vision/api/v3/klines",
+        "instrument": "BIGTIMEUSDT",
+        "interval": "1h",
+        "closed_candle_open_time": "2026-12-27T05:00:00+00:00",
+        "closed_candle_as_of": "2026-12-27T06:00:00+00:00",
+        "retrieved_at": "2026-12-27T06:15:57.489983+00:00",
+        "source_policy": "closed_1h_only",
+        "strategy_spec_sha256": "dfad3807da4cbb71ed10edadc1dbb0665f1c6dc75326bf27fa1dc0182b7b130f"
+      }
+    },
+    {
+      "status": "READY",
+      "symbol": "SAHARA",
+      "regime": "TREND_UP",
+      "current_features": {
+        "trend": 1,
+        "momentum": 3.712871287128716,
+        "rsi": 58.04195804195805,
+        "volume_ratio": 0.3578779674544275,
+        "distance_ema20": 2.3268452123385908,
+        "range_position": 0.30172413793103453,
+        "price": 0.00419
+      },
+      "hypotheses": {
+        "BULLISH": {
+          "analogues": 80,
+          "forward": {
+            "6": {
+              "samples": 80,
+              "hit_rate": 0.4375,
+              "mean_signed_return": -0.5242
+            },
+            "12": {
+              "samples": 80,
+              "hit_rate": 0.4875,
+              "mean_signed_return": -0.1902
+            },
+            "24": {
+              "samples": 80,
+              "hit_rate": 0.5375,
+              "mean_signed_return": 0.0446
+            },
+            "predictivity": {
+              "minimum_events": 30,
+              "audits": [
+                {
+                  "feature": "trend_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5165,
+                    "mean_signed_return": -0.5752
+                  },
+                  "conditional": {
+                    "samples": 324,
+                    "hit_rate": 0.4784,
+                    "mean_signed_return": 0.0963
+                  },
+                  "lift": -0.0381,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "momentum_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5165,
+                    "mean_signed_return": -0.5752
+                  },
+                  "conditional": {
+                    "samples": 271,
+                    "hit_rate": 0.4723,
+                    "mean_signed_return": -0.9575
+                  },
+                  "lift": -0.0442,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "volume_expansion",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5165,
+                    "mean_signed_return": -0.5752
+                  },
+                  "conditional": {
+                    "samples": 140,
+                    "hit_rate": 0.45,
+                    "mean_signed_return": -0.876
+                  },
+                  "lift": -0.0665,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "rsi_not_extreme",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5165,
+                    "mean_signed_return": -0.5752
+                  },
+                  "conditional": {
+                    "samples": 523,
+                    "hit_rate": 0.5335,
+                    "mean_signed_return": -0.5538
+                  },
+                  "lift": 0.017,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "near_ema20",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5165,
+                    "mean_signed_return": -0.5752
+                  },
+                  "conditional": {
+                    "samples": 534,
+                    "hit_rate": 0.5225,
+                    "mean_signed_return": -0.4507
+                  },
+                  "lift": 0.006,
+                  "eligible": true,
+                  "predictive": false
+                }
+              ],
+              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
+              "trusted_features": [],
+              "candidate_features": []
+            }
+          }
+        },
+        "BEARISH": {
+          "analogues": 80,
+          "forward": {
+            "6": {
+              "samples": 80,
+              "hit_rate": 0.5125,
+              "mean_signed_return": 0.5242
+            },
+            "12": {
+              "samples": 80,
+              "hit_rate": 0.425,
+              "mean_signed_return": 0.1902
+            },
+            "24": {
+              "samples": 80,
+              "hit_rate": 0.425,
+              "mean_signed_return": -0.0446
+            },
+            "predictivity": {
+              "minimum_events": 30,
+              "audits": [
+                {
+                  "feature": "trend_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4417,
+                    "mean_signed_return": 0.5752
+                  },
+                  "conditional": {
+                    "samples": 251,
+                    "hit_rate": 0.4064,
+                    "mean_signed_return": 1.4419
+                  },
+                  "lift": -0.0353,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "momentum_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4417,
+                    "mean_signed_return": 0.5752
+                  },
+                  "conditional": {
+                    "samples": 265,
+                    "hit_rate": 0.4038,
+                    "mean_signed_return": 0.3014
+                  },
+                  "lift": -0.0379,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "volume_expansion",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4417,
+                    "mean_signed_return": 0.5752
+                  },
+                  "conditional": {
+                    "samples": 140,
+                    "hit_rate": 0.5071,
+                    "mean_signed_return": 0.876
+                  },
+                  "lift": 0.0654,
+                  "eligible": true,
+                  "predictive": true
+                },
+                {
+                  "feature": "rsi_not_extreme",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4417,
+                    "mean_signed_return": 0.5752
+                  },
+                  "conditional": {
+                    "samples": 515,
+                    "hit_rate": 0.4408,
+                    "mean_signed_return": 0.6371
+                  },
+                  "lift": -0.0009,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "near_ema20",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4417,
+                    "mean_signed_return": 0.5752
+                  },
+                  "conditional": {
+                    "samples": 534,
+                    "hit_rate": 0.4326,
+                    "mean_signed_return": 0.4507
+                  },
+                  "lift": -0.0091,
+                  "eligible": true,
+                  "predictive": false
+                }
+              ],
+              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
+              "trusted_features": [],
+              "candidate_features": [
+                "volume_expansion"
+              ]
+            }
+          }
+        }
+      },
+      "decision": "WAIT",
+      "decision_rule": "WAIT unless competing sides separate by >5pp average analogue hit rate; historical feature audits are exploratory associations, not out-of-sample proof.",
+      "as_of": "2026-12-27T06:00:00+00:00",
+      "market_data_provenance": {
+        "provider": "Binance Spot Market Data API",
+        "endpoint": "https://data-api.binance.vision/api/v3/klines",
+        "instrument": "SAHARAUSDT",
+        "interval": "1h",
+        "closed_candle_open_time": "2026-12-27T05:00:00+00:00",
+        "closed_candle_as_of": "2026-12-27T06:00:00+00:00",
+        "retrieved_at": "2026-12-27T06:15:58.877424+00:00",
+        "source_policy": "closed_1h_only",
+        "strategy_spec_sha256": "dfad3807da4cbb71ed10edadc1dbb0665f1c6dc75326bf27fa1dc0182b7b130f"
+      }
+    },
+    {
+      "status": "READY",
+      "symbol": "STRK",
+      "regime": "TREND_UP_EXTENDED",
+      "current_features": {
+        "trend": -1,
+        "momentum": 5.200327064595256,
+        "rsi": 74.189364461738,
+        "volume_ratio": 3.1928332417466936,
+        "distance_ema20": 4.883249741734752,
+        "range_position": 0.8216039279869056,
+        "price": 0.06433
+      },
+      "hypotheses": {
+        "BULLISH": {
+          "analogues": 80,
+          "forward": {
+            "6": {
+              "samples": 80,
+              "hit_rate": 0.575,
+              "mean_signed_return": 1.704
+            },
+            "12": {
+              "samples": 80,
+              "hit_rate": 0.525,
+              "mean_signed_return": 2.6751
+            },
+            "24": {
+              "samples": 80,
+              "hit_rate": 0.5,
+              "mean_signed_return": 1.2765
+            },
+            "predictivity": {
+              "minimum_events": 30,
+              "audits": [
+                {
+                  "feature": "trend_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5443,
+                    "mean_signed_return": 4.9632
+                  },
+                  "conditional": {
+                    "samples": 352,
+                    "hit_rate": 0.5341,
+                    "mean_signed_return": 6.1546
+                  },
+                  "lift": -0.0102,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "momentum_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5443,
+                    "mean_signed_return": 4.9632
+                  },
+                  "conditional": {
+                    "samples": 275,
+                    "hit_rate": 0.5273,
+                    "mean_signed_return": 3.9049
+                  },
+                  "lift": -0.017,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "volume_expansion",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5443,
+                    "mean_signed_return": 4.9632
+                  },
+                  "conditional": {
+                    "samples": 172,
+                    "hit_rate": 0.5407,
+                    "mean_signed_return": 5.423
+                  },
+                  "lift": -0.0036,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "rsi_not_extreme",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5443,
+                    "mean_signed_return": 4.9632
+                  },
+                  "conditional": {
+                    "samples": 484,
+                    "hit_rate": 0.564,
+                    "mean_signed_return": 4.9921
+                  },
+                  "lift": 0.0197,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "near_ema20",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5443,
+                    "mean_signed_return": 4.9632
+                  },
+                  "conditional": {
+                    "samples": 405,
+                    "hit_rate": 0.6222,
+                    "mean_signed_return": 6.0152
+                  },
+                  "lift": 0.0779,
+                  "eligible": true,
+                  "predictive": true
+                }
+              ],
+              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
+              "trusted_features": [],
+              "candidate_features": [
+                "near_ema20"
+              ]
+            }
+          }
+        },
+        "BEARISH": {
+          "analogues": 80,
+          "forward": {
+            "6": {
+              "samples": 80,
+              "hit_rate": 0.425,
+              "mean_signed_return": -1.704
+            },
+            "12": {
+              "samples": 80,
+              "hit_rate": 0.475,
+              "mean_signed_return": -2.6751
+            },
+            "24": {
+              "samples": 80,
+              "hit_rate": 0.475,
+              "mean_signed_return": -1.2765
+            },
+            "predictivity": {
+              "minimum_events": 30,
+              "audits": [
+                {
+                  "feature": "trend_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4522,
+                    "mean_signed_return": -4.9632
+                  },
+                  "conditional": {
+                    "samples": 223,
+                    "hit_rate": 0.435,
+                    "mean_signed_return": -3.0825
+                  },
+                  "lift": -0.0172,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "momentum_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4522,
+                    "mean_signed_return": -4.9632
+                  },
+                  "conditional": {
+                    "samples": 300,
+                    "hit_rate": 0.44,
+                    "mean_signed_return": -5.9333
+                  },
+                  "lift": -0.0122,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "volume_expansion",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4522,
+                    "mean_signed_return": -4.9632
+                  },
+                  "conditional": {
+                    "samples": 172,
+                    "hit_rate": 0.4477,
+                    "mean_signed_return": -5.423
+                  },
+                  "lift": -0.0045,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "rsi_not_extreme",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4522,
+                    "mean_signed_return": -4.9632
+                  },
+                  "conditional": {
+                    "samples": 482,
+                    "hit_rate": 0.471,
+                    "mean_signed_return": -4.1096
+                  },
+                  "lift": 0.0188,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "near_ema20",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4522,
+                    "mean_signed_return": -4.9632
+                  },
+                  "conditional": {
+                    "samples": 405,
+                    "hit_rate": 0.3753,
+                    "mean_signed_return": -6.0152
+                  },
+                  "lift": -0.0769,
+                  "eligible": true,
+                  "predictive": false
+                }
+              ],
+              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
+              "trusted_features": [],
+              "candidate_features": []
+            }
+          }
+        }
+      },
+      "decision": "BULLISH",
+      "decision_rule": "WAIT unless competing sides separate by >5pp average analogue hit rate; historical feature audits are exploratory associations, not out-of-sample proof.",
+      "as_of": "2026-12-27T06:00:00+00:00",
+      "market_data_provenance": {
+        "provider": "Binance Spot Market Data API",
+        "endpoint": "https://data-api.binance.vision/api/v3/klines",
+        "instrument": "STRKUSDT",
+        "interval": "1h",
+        "closed_candle_open_time": "2026-12-27T05:00:00+00:00",
+        "closed_candle_as_of": "2026-12-27T06:00:00+00:00",
+        "retrieved_at": "2026-12-27T06:16:00.275878+00:00",
+        "source_policy": "closed_1h_only",
+        "strategy_spec_sha256": "dfad3807da4cbb71ed10edadc1dbb0665f1c6dc75326bf27fa1dc0182b7b130f"
+      }
+    },
+    {
+      "status": "READY",
+      "symbol": "\u5e01\u5b89\u4eba\u751f",
+      "regime": "TREND_UP",
+      "current_features": {
+        "trend": 1,
+        "momentum": 3.9334065129894125,
+        "rsi": 79.82195845697325,
+        "volume_ratio": 11.644683844499504,
+        "distance_ema20": 3.564362813840627,
+        "range_position": 0.9249146757679187,
+        "price": 0.5681
+      },
+      "hypotheses": {
+        "BULLISH": {
+          "analogues": 80,
+          "forward": {
+            "6": {
+              "samples": 80,
+              "hit_rate": 0.4625,
+              "mean_signed_return": -0.3792
+            },
+            "12": {
+              "samples": 80,
+              "hit_rate": 0.5125,
+              "mean_signed_return": 0.241
+            },
+            "24": {
+              "samples": 80,
+              "hit_rate": 0.425,
+              "mean_signed_return": -0.0941
+            },
+            "predictivity": {
+              "minimum_events": 30,
+              "audits": [
+                {
+                  "feature": "trend_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.593,
+                    "mean_signed_return": 0.7258
+                  },
+                  "conditional": {
+                    "samples": 403,
+                    "hit_rate": 0.5757,
+                    "mean_signed_return": 0.2172
+                  },
+                  "lift": -0.0173,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "momentum_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.593,
+                    "mean_signed_return": 0.7258
+                  },
+                  "conditional": {
+                    "samples": 311,
+                    "hit_rate": 0.5113,
+                    "mean_signed_return": -0.1698
+                  },
+                  "lift": -0.0817,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "volume_expansion",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.593,
+                    "mean_signed_return": 0.7258
+                  },
+                  "conditional": {
+                    "samples": 149,
+                    "hit_rate": 0.5302,
+                    "mean_signed_return": 0.7905
+                  },
+                  "lift": -0.0628,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "rsi_not_extreme",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.593,
+                    "mean_signed_return": 0.7258
+                  },
+                  "conditional": {
+                    "samples": 524,
+                    "hit_rate": 0.6126,
+                    "mean_signed_return": 0.9154
+                  },
+                  "lift": 0.0196,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "near_ema20",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.593,
+                    "mean_signed_return": 0.7258
+                  },
+                  "conditional": {
+                    "samples": 550,
+                    "hit_rate": 0.5964,
+                    "mean_signed_return": 0.6743
+                  },
+                  "lift": 0.0034,
+                  "eligible": true,
+                  "predictive": false
+                }
+              ],
+              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
+              "trusted_features": [],
+              "candidate_features": []
+            }
+          }
+        },
+        "BEARISH": {
+          "analogues": 80,
+          "forward": {
+            "6": {
+              "samples": 80,
+              "hit_rate": 0.525,
+              "mean_signed_return": 0.3792
+            },
+            "12": {
+              "samples": 80,
+              "hit_rate": 0.4875,
+              "mean_signed_return": -0.241
+            },
+            "24": {
+              "samples": 80,
+              "hit_rate": 0.5625,
+              "mean_signed_return": 0.0941
+            },
+            "predictivity": {
+              "minimum_events": 30,
+              "audits": [
+                {
+                  "feature": "trend_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4017,
+                    "mean_signed_return": -0.7258
+                  },
+                  "conditional": {
+                    "samples": 172,
+                    "hit_rate": 0.3605,
+                    "mean_signed_return": -1.9176
+                  },
+                  "lift": -0.0412,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "momentum_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4017,
+                    "mean_signed_return": -0.7258
+                  },
+                  "conditional": {
+                    "samples": 262,
+                    "hit_rate": 0.3092,
+                    "mean_signed_return": -1.7772
+                  },
+                  "lift": -0.0925,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "volume_expansion",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4017,
+                    "mean_signed_return": -0.7258
+                  },
+                  "conditional": {
+                    "samples": 149,
+                    "hit_rate": 0.4631,
+                    "mean_signed_return": -0.7905
+                  },
+                  "lift": 0.0614,
+                  "eligible": true,
+                  "predictive": true
+                },
+                {
+                  "feature": "rsi_not_extreme",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4017,
+                    "mean_signed_return": -0.7258
+                  },
+                  "conditional": {
+                    "samples": 532,
+                    "hit_rate": 0.4079,
+                    "mean_signed_return": -0.5407
+                  },
+                  "lift": 0.0062,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "near_ema20",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4017,
+                    "mean_signed_return": -0.7258
+                  },
+                  "conditional": {
+                    "samples": 550,
+                    "hit_rate": 0.3982,
+                    "mean_signed_return": -0.6743
+                  },
+                  "lift": -0.0035,
+                  "eligible": true,
+                  "predictive": false
+                }
+              ],
+              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
+              "trusted_features": [],
+              "candidate_features": [
+                "volume_expansion"
+              ]
+            }
+          }
+        }
+      },
+      "decision": "BEARISH",
+      "decision_rule": "WAIT unless competing sides separate by >5pp average analogue hit rate; historical feature audits are exploratory associations, not out-of-sample proof.",
+      "as_of": "2026-12-27T06:00:00+00:00",
+      "market_data_provenance": {
+        "provider": "Binance Spot Market Data API",
+        "endpoint": "https://data-api.binance.vision/api/v3/klines",
+        "instrument": "\u5e01\u5b89\u4eba\u751fUSDT",
+        "interval": "1h",
+        "closed_candle_open_time": "2026-12-27T05:00:00+00:00",
+        "closed_candle_as_of": "2026-12-27T06:00:00+00:00",
+        "retrieved_at": "2026-12-27T06:16:01.682351+00:00",
+        "source_policy": "closed_1h_only",
+        "strategy_spec_sha256": "dfad3807da4cbb71ed10edadc1dbb0665f1c6dc75326bf27fa1dc0182b7b130f"
+      }
+    },
+    {
+      "status": "READY",
+      "symbol": "BYDB",
+      "regime": "TREND_UP",
+      "current_features": {
+        "trend": 1,
+        "momentum": 1.9607843137254832,
+        "rsi": 62.499999999999964,
+        "volume_ratio": 3.0248888935864886,
+        "distance_ema20": 1.463948969271467,
+        "range_position": 0.9523809523809512,
+        "price": 7.8
+      },
+      "hypotheses": {
+        "BULLISH": {
+          "analogues": 80,
+          "forward": {
+            "6": {
+              "samples": 80,
+              "hit_rate": 0.3875,
+              "mean_signed_return": -0.044
+            },
+            "12": {
+              "samples": 80,
+              "hit_rate": 0.55,
+              "mean_signed_return": 0.3372
+            },
+            "24": {
+              "samples": 80,
+              "hit_rate": 0.775,
+              "mean_signed_return": 0.8422
+            },
+            "predictivity": {
+              "minimum_events": 30,
+              "audits": [
+                {
+                  "feature": "trend_aligned",
+                  "base": {
+                    "samples": 121,
+                    "hit_rate": 0.8264,
+                    "mean_signed_return": 1.2411
+                  },
+                  "conditional": {
+                    "samples": 121,
+                    "hit_rate": 0.8264,
+                    "mean_signed_return": 1.2411
+                  },
+                  "lift": 0.0,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "momentum_aligned",
+                  "base": {
+                    "samples": 121,
+                    "hit_rate": 0.8264,
+                    "mean_signed_return": 1.2411
+                  },
+                  "conditional": {
+                    "samples": 70,
+                    "hit_rate": 0.8143,
+                    "mean_signed_return": 0.9942
+                  },
+                  "lift": -0.0121,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "volume_expansion",
+                  "base": {
+                    "samples": 121,
+                    "hit_rate": 0.8264,
+                    "mean_signed_return": 1.2411
+                  },
+                  "conditional": {
+                    "samples": 25,
+                    "hit_rate": 0.64,
+                    "mean_signed_return": 1.0905
+                  },
+                  "lift": -0.1864,
+                  "eligible": false,
+                  "predictive": false
+                },
+                {
+                  "feature": "rsi_not_extreme",
+                  "base": {
+                    "samples": 121,
+                    "hit_rate": 0.8264,
+                    "mean_signed_return": 1.2411
+                  },
+                  "conditional": {
+                    "samples": 119,
+                    "hit_rate": 0.8403,
+                    "mean_signed_return": 1.2654
+                  },
+                  "lift": 0.0139,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "near_ema20",
+                  "base": {
+                    "samples": 121,
+                    "hit_rate": 0.8264,
+                    "mean_signed_return": 1.2411
+                  },
+                  "conditional": {
+                    "samples": 121,
+                    "hit_rate": 0.8264,
+                    "mean_signed_return": 1.2411
+                  },
+                  "lift": 0.0,
+                  "eligible": true,
+                  "predictive": false
+                }
+              ],
+              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
+              "trusted_features": [],
+              "candidate_features": []
+            }
+          }
+        },
+        "BEARISH": {
+          "analogues": 80,
+          "forward": {
+            "6": {
+              "samples": 80,
+              "hit_rate": 0.5,
+              "mean_signed_return": 0.044
+            },
+            "12": {
+              "samples": 80,
+              "hit_rate": 0.3625,
+              "mean_signed_return": -0.3372
+            },
+            "24": {
+              "samples": 80,
+              "hit_rate": 0.225,
+              "mean_signed_return": -0.8422
+            },
+            "predictivity": {
+              "minimum_events": 30,
+              "audits": [
+                {
+                  "feature": "trend_aligned",
+                  "base": {
+                    "samples": 121,
+                    "hit_rate": 0.1488,
+                    "mean_signed_return": -1.2411
+                  },
+                  "conditional": {
+                    "samples": 0,
+                    "hit_rate": null,
+                    "mean_signed_return": null
+                  },
+                  "lift": null,
+                  "eligible": false,
+                  "predictive": false
+                },
+                {
+                  "feature": "momentum_aligned",
+                  "base": {
+                    "samples": 121,
+                    "hit_rate": 0.1488,
+                    "mean_signed_return": -1.2411
+                  },
+                  "conditional": {
+                    "samples": 42,
+                    "hit_rate": 0.0952,
+                    "mean_signed_return": -1.6813
+                  },
+                  "lift": -0.0536,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "volume_expansion",
+                  "base": {
+                    "samples": 121,
+                    "hit_rate": 0.1488,
+                    "mean_signed_return": -1.2411
+                  },
+                  "conditional": {
+                    "samples": 25,
+                    "hit_rate": 0.32,
+                    "mean_signed_return": -1.0905
+                  },
+                  "lift": 0.1712,
+                  "eligible": false,
+                  "predictive": false
+                },
+                {
+                  "feature": "rsi_not_extreme",
+                  "base": {
+                    "samples": 121,
+                    "hit_rate": 0.1488,
+                    "mean_signed_return": -1.2411
+                  },
+                  "conditional": {
+                    "samples": 121,
+                    "hit_rate": 0.1488,
+                    "mean_signed_return": -1.2411
+                  },
+                  "lift": 0.0,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "near_ema20",
+                  "base": {
+                    "samples": 121,
+                    "hit_rate": 0.1488,
+                    "mean_signed_return": -1.2411
+                  },
+                  "conditional": {
+                    "samples": 121,
+                    "hit_rate": 0.1488,
+                    "mean_signed_return": -1.2411
+                  },
+                  "lift": 0.0,
+                  "eligible": true,
+                  "predictive": false
+                }
+              ],
+              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
+              "trusted_features": [],
+              "candidate_features": []
+            }
+          }
+        }
+      },
+      "decision": "BULLISH",
+      "decision_rule": "WAIT unless competing sides separate by >5pp average analogue hit rate; historical feature audits are exploratory associations, not out-of-sample proof.",
+      "as_of": "2026-12-27T06:00:00+00:00",
+      "market_data_provenance": {
+        "provider": "Binance Spot Market Data API",
+        "endpoint": "https://data-api.binance.vision/api/v3/klines",
+        "instrument": "BYDBUSDT",
+        "interval": "1h",
+        "closed_candle_open_time": "2026-12-27T05:00:00+00:00",
+        "closed_candle_as_of": "2026-12-27T06:00:00+00:00",
+        "retrieved_at": "2026-12-27T06:16:02.836900+00:00",
+        "source_policy": "closed_1h_only",
+        "strategy_spec_sha256": "dfad3807da4cbb71ed10edadc1dbb0665f1c6dc75326bf27fa1dc0182b7b130f"
+      }
+    },
+    {
+      "status": "READY",
+      "symbol": "ATM",
+      "regime": "RANGE",
+      "current_features": {
+        "trend": -1,
+        "momentum": 0.7299270072992581,
+        "rsi": 62.85714285714274,
+        "volume_ratio": 1.6597429611694887,
+        "distance_ema20": 0.6069654543166214,
+        "range_position": 0.5454545454545432,
+        "price": 0.69
+      },
+      "hypotheses": {
+        "BULLISH": {
+          "analogues": 80,
+          "forward": {
+            "6": {
+              "samples": 80,
+              "hit_rate": 0.425,
+              "mean_signed_return": -0.0976
+            },
+            "12": {
+              "samples": 80,
+              "hit_rate": 0.3375,
+              "mean_signed_return": -0.3047
+            },
+            "24": {
+              "samples": 80,
+              "hit_rate": 0.3875,
+              "mean_signed_return": -0.53
+            },
+            "predictivity": {
+              "minimum_events": 30,
+              "audits": [
+                {
+                  "feature": "trend_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4504,
+                    "mean_signed_return": -0.3165
+                  },
+                  "conditional": {
+                    "samples": 261,
+                    "hit_rate": 0.4215,
+                    "mean_signed_return": -0.1797
+                  },
+                  "lift": -0.0289,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "momentum_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4504,
+                    "mean_signed_return": -0.3165
+                  },
+                  "conditional": {
+                    "samples": 258,
+                    "hit_rate": 0.438,
+                    "mean_signed_return": -0.0771
+                  },
+                  "lift": -0.0124,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "volume_expansion",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4504,
+                    "mean_signed_return": -0.3165
+                  },
+                  "conditional": {
+                    "samples": 123,
+                    "hit_rate": 0.3821,
+                    "mean_signed_return": -0.7093
+                  },
+                  "lift": -0.0683,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "rsi_not_extreme",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4504,
+                    "mean_signed_return": -0.3165
+                  },
+                  "conditional": {
+                    "samples": 544,
+                    "hit_rate": 0.4504,
+                    "mean_signed_return": -0.407
+                  },
+                  "lift": 0.0,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "near_ema20",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4504,
+                    "mean_signed_return": -0.3165
+                  },
+                  "conditional": {
+                    "samples": 567,
+                    "hit_rate": 0.4533,
+                    "mean_signed_return": -0.2987
+                  },
+                  "lift": 0.0029,
+                  "eligible": true,
+                  "predictive": false
+                }
+              ],
+              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
+              "trusted_features": [],
+              "candidate_features": []
+            }
+          }
+        },
+        "BEARISH": {
+          "analogues": 80,
+          "forward": {
+            "6": {
+              "samples": 80,
+              "hit_rate": 0.525,
+              "mean_signed_return": 0.0976
+            },
+            "12": {
+              "samples": 80,
+              "hit_rate": 0.6375,
+              "mean_signed_return": 0.3047
+            },
+            "24": {
+              "samples": 80,
+              "hit_rate": 0.6125,
+              "mean_signed_return": 0.53
+            },
+            "predictivity": {
+              "minimum_events": 30,
+              "audits": [
+                {
+                  "feature": "trend_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.52,
+                    "mean_signed_return": 0.3165
+                  },
+                  "conditional": {
+                    "samples": 314,
+                    "hit_rate": 0.4968,
+                    "mean_signed_return": 0.4301
+                  },
+                  "lift": -0.0232,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "momentum_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.52,
+                    "mean_signed_return": 0.3165
+                  },
+                  "conditional": {
+                    "samples": 285,
+                    "hit_rate": 0.4772,
+                    "mean_signed_return": 0.4101
+                  },
+                  "lift": -0.0428,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "volume_expansion",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.52,
+                    "mean_signed_return": 0.3165
+                  },
+                  "conditional": {
+                    "samples": 123,
+                    "hit_rate": 0.5854,
+                    "mean_signed_return": 0.7093
+                  },
+                  "lift": 0.0654,
+                  "eligible": true,
+                  "predictive": true
+                },
+                {
+                  "feature": "rsi_not_extreme",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.52,
+                    "mean_signed_return": 0.3165
+                  },
+                  "conditional": {
+                    "samples": 529,
+                    "hit_rate": 0.5085,
+                    "mean_signed_return": 0.152
+                  },
+                  "lift": -0.0115,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "near_ema20",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.52,
+                    "mean_signed_return": 0.3165
+                  },
+                  "conditional": {
+                    "samples": 567,
+                    "hit_rate": 0.5185,
+                    "mean_signed_return": 0.2987
+                  },
+                  "lift": -0.0015,
+                  "eligible": true,
+                  "predictive": false
+                }
+              ],
+              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
+              "trusted_features": [],
+              "candidate_features": [
+                "volume_expansion"
+              ]
+            }
+          }
+        }
+      },
+      "decision": "BEARISH",
+      "decision_rule": "WAIT unless competing sides separate by >5pp average analogue hit rate; historical feature audits are exploratory associations, not out-of-sample proof.",
+      "as_of": "2026-12-27T06:00:00+00:00",
+      "market_data_provenance": {
+        "provider": "Binance Spot Market Data API",
+        "endpoint": "https://data-api.binance.vision/api/v3/klines",
+        "instrument": "ATMUSDT",
+        "interval": "1h",
+        "closed_candle_open_time": "2026-12-27T05:00:00+00:00",
+        "closed_candle_as_of": "2026-12-27T06:00:00+00:00",
+        "retrieved_at": "2026-12-27T06:16:04.102612+00:00",
+        "source_policy": "closed_1h_only",
+        "strategy_spec_sha256": "dfad3807da4cbb71ed10edadc1dbb0665f1c6dc75326bf27fa1dc0182b7b130f"
+      }
+    },
+    {
+      "status": "READY",
+      "symbol": "BIO",
+      "regime": "HIGH_FLOW",
+      "current_features": {
+        "trend": -1,
+        "momentum": 3.1620553359683834,
+        "rsi": 70.27027027027034,
+        "volume_ratio": 17.396769227759105,
+        "distance_ema20": 2.853242339525597,
+        "range_position": 0.7894736842105281,
+        "price": 0.01305
+      },
+      "hypotheses": {
+        "BULLISH": {
+          "analogues": 80,
+          "forward": {
+            "6": {
+              "samples": 80,
+              "hit_rate": 0.4,
+              "mean_signed_return": -0.0941
+            },
+            "12": {
+              "samples": 80,
+              "hit_rate": 0.4125,
+              "mean_signed_return": -0.5951
+            },
+            "24": {
+              "samples": 80,
+              "hit_rate": 0.4125,
+              "mean_signed_return": -1.4356
+            },
+            "predictivity": {
+              "minimum_events": 30,
+              "audits": [
+                {
+                  "feature": "trend_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4643,
+                    "mean_signed_return": -0.4379
+                  },
+                  "conditional": {
+                    "samples": 267,
+                    "hit_rate": 0.4382,
+                    "mean_signed_return": -0.2358
+                  },
+                  "lift": -0.0261,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "momentum_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4643,
+                    "mean_signed_return": -0.4379
+                  },
+                  "conditional": {
+                    "samples": 268,
+                    "hit_rate": 0.5112,
+                    "mean_signed_return": 0.3676
+                  },
+                  "lift": 0.0469,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "volume_expansion",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4643,
+                    "mean_signed_return": -0.4379
+                  },
+                  "conditional": {
+                    "samples": 145,
+                    "hit_rate": 0.4,
+                    "mean_signed_return": -1.3417
+                  },
+                  "lift": -0.0643,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "rsi_not_extreme",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4643,
+                    "mean_signed_return": -0.4379
+                  },
+                  "conditional": {
+                    "samples": 494,
+                    "hit_rate": 0.4453,
+                    "mean_signed_return": -0.6098
+                  },
+                  "lift": -0.019,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "near_ema20",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4643,
+                    "mean_signed_return": -0.4379
+                  },
+                  "conditional": {
+                    "samples": 534,
+                    "hit_rate": 0.4644,
+                    "mean_signed_return": -0.4122
+                  },
+                  "lift": 0.0001,
                   "eligible": true,
                   "predictive": false
                 }
@@ -130,17 +1614,17 @@
             "6": {
               "samples": 80,
               "hit_rate": 0.5875,
-              "mean_signed_return": 0.1288
+              "mean_signed_return": 0.0941
             },
             "12": {
               "samples": 80,
-              "hit_rate": 0.625,
-              "mean_signed_return": 0.1518
+              "hit_rate": 0.5875,
+              "mean_signed_return": 0.5951
             },
             "24": {
               "samples": 80,
-              "hit_rate": 0.55,
-              "mean_signed_return": -0.3386
+              "hit_rate": 0.5875,
+              "mean_signed_return": 1.4356
             },
             "predictivity": {
               "minimum_events": 30,
@@ -149,15 +1633,15 @@
                   "feature": "trend_aligned",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.5043,
-                    "mean_signed_return": -0.0389
+                    "hit_rate": 0.5252,
+                    "mean_signed_return": 0.4379
                   },
                   "conditional": {
-                    "samples": 298,
-                    "hit_rate": 0.4799,
-                    "mean_signed_return": 0.6283
+                    "samples": 308,
+                    "hit_rate": 0.5065,
+                    "mean_signed_return": 0.6132
                   },
-                  "lift": -0.0244,
+                  "lift": -0.0187,
                   "eligible": true,
                   "predictive": false
                 },
@@ -165,47 +1649,47 @@
                   "feature": "momentum_aligned",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.5043,
-                    "mean_signed_return": -0.0389
+                    "hit_rate": 0.5252,
+                    "mean_signed_return": 0.4379
                   },
                   "conditional": {
-                    "samples": 282,
-                    "hit_rate": 0.5106,
-                    "mean_signed_return": -0.0245
+                    "samples": 294,
+                    "hit_rate": 0.5782,
+                    "mean_signed_return": 1.2769
                   },
-                  "lift": 0.0063,
+                  "lift": 0.053,
                   "eligible": true,
-                  "predictive": false
+                  "predictive": true
                 },
                 {
                   "feature": "volume_expansion",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.5043,
-                    "mean_signed_return": -0.0389
+                    "hit_rate": 0.5252,
+                    "mean_signed_return": 0.4379
                   },
                   "conditional": {
-                    "samples": 163,
-                    "hit_rate": 0.5521,
-                    "mean_signed_return": 0.4221
+                    "samples": 145,
+                    "hit_rate": 0.6,
+                    "mean_signed_return": 1.3417
                   },
-                  "lift": 0.0478,
+                  "lift": 0.0748,
                   "eligible": true,
-                  "predictive": false
+                  "predictive": true
                 },
                 {
                   "feature": "rsi_not_extreme",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.5043,
-                    "mean_signed_return": -0.0389
+                    "hit_rate": 0.5252,
+                    "mean_signed_return": 0.4379
                   },
                   "conditional": {
-                    "samples": 490,
-                    "hit_rate": 0.5143,
-                    "mean_signed_return": -0.1266
+                    "samples": 482,
+                    "hit_rate": 0.5041,
+                    "mean_signed_return": 0.1018
                   },
-                  "lift": 0.01,
+                  "lift": -0.0211,
                   "eligible": true,
                   "predictive": false
                 },
@@ -213,15 +1697,156 @@
                   "feature": "near_ema20",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.5043,
-                    "mean_signed_return": -0.0389
+                    "hit_rate": 0.5252,
+                    "mean_signed_return": 0.4379
                   },
                   "conditional": {
-                    "samples": 556,
-                    "hit_rate": 0.509,
-                    "mean_signed_return": 0.016
+                    "samples": 534,
+                    "hit_rate": 0.5243,
+                    "mean_signed_return": 0.4122
                   },
-                  "lift": 0.0047,
+                  "lift": -0.0009,
+                  "eligible": true,
+                  "predictive": false
+                }
+              ],
+              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
+              "trusted_features": [],
+              "candidate_features": [
+                "momentum_aligned",
+                "volume_expansion"
+              ]
+            }
+          }
+        }
+      },
+      "decision": "BEARISH",
+      "decision_rule": "WAIT unless competing sides separate by >5pp average analogue hit rate; historical feature audits are exploratory associations, not out-of-sample proof.",
+      "as_of": "2026-12-27T06:00:00+00:00",
+      "market_data_provenance": {
+        "provider": "Binance Spot Market Data API",
+        "endpoint": "https://data-api.binance.vision/api/v3/klines",
+        "instrument": "BIOUSDT",
+        "interval": "1h",
+        "closed_candle_open_time": "2026-12-27T05:00:00+00:00",
+        "closed_candle_as_of": "2026-12-27T06:00:00+00:00",
+        "retrieved_at": "2026-12-27T06:16:05.505305+00:00",
+        "source_policy": "closed_1h_only",
+        "strategy_spec_sha256": "dfad3807da4cbb71ed10edadc1dbb0665f1c6dc75326bf27fa1dc0182b7b130f"
+      }
+    },
+    {
+      "status": "READY",
+      "symbol": "SENT",
+      "regime": "RANGE",
+      "current_features": {
+        "trend": -1,
+        "momentum": 1.6357688113413316,
+        "rsi": 61.37931034482768,
+        "volume_ratio": 1.4504737120224878,
+        "distance_ema20": 1.7775704041293139,
+        "range_position": 0.8633540372670798,
+        "price": 0.02796
+      },
+      "hypotheses": {
+        "BULLISH": {
+          "analogues": 80,
+          "forward": {
+            "6": {
+              "samples": 80,
+              "hit_rate": 0.65,
+              "mean_signed_return": 0.9261
+            },
+            "12": {
+              "samples": 80,
+              "hit_rate": 0.7125,
+              "mean_signed_return": 2.8303
+            },
+            "24": {
+              "samples": 80,
+              "hit_rate": 0.8375,
+              "mean_signed_return": 5.2907
+            },
+            "predictivity": {
+              "minimum_events": 30,
+              "audits": [
+                {
+                  "feature": "trend_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5374,
+                    "mean_signed_return": 0.4016
+                  },
+                  "conditional": {
+                    "samples": 346,
+                    "hit_rate": 0.4798,
+                    "mean_signed_return": -0.374
+                  },
+                  "lift": -0.0576,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "momentum_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5374,
+                    "mean_signed_return": 0.4016
+                  },
+                  "conditional": {
+                    "samples": 284,
+                    "hit_rate": 0.5634,
+                    "mean_signed_return": 0.7265
+                  },
+                  "lift": 0.026,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "volume_expansion",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5374,
+                    "mean_signed_return": 0.4016
+                  },
+                  "conditional": {
+                    "samples": 166,
+                    "hit_rate": 0.494,
+                    "mean_signed_return": -0.1236
+                  },
+                  "lift": -0.0434,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "rsi_not_extreme",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5374,
+                    "mean_signed_return": 0.4016
+                  },
+                  "conditional": {
+                    "samples": 501,
+                    "hit_rate": 0.525,
+                    "mean_signed_return": 0.3697
+                  },
+                  "lift": -0.0124,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "near_ema20",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5374,
+                    "mean_signed_return": 0.4016
+                  },
+                  "conditional": {
+                    "samples": 530,
+                    "hit_rate": 0.5415,
+                    "mean_signed_return": 0.4176
+                  },
+                  "lift": 0.0041,
                   "eligible": true,
                   "predictive": false
                 }
@@ -231,54 +1856,24 @@
               "candidate_features": []
             }
           }
-        }
-      },
-      "decision": "BEARISH",
-      "decision_rule": "WAIT unless competing sides separate by >5pp average analogue hit rate; historical feature audits are exploratory associations, not out-of-sample proof.",
-      "as_of": "2026-12-27T01:00:00+00:00",
-      "market_data_provenance": {
-        "provider": "Binance Spot Market Data API",
-        "endpoint": "https://data-api.binance.vision/api/v3/klines",
-        "instrument": "TAOUSDT",
-        "interval": "1h",
-        "closed_candle_open_time": "2026-12-27T00:00:00+00:00",
-        "closed_candle_as_of": "2026-12-27T01:00:00+00:00",
-        "retrieved_at": "2026-12-27T01:57:42.368739+00:00",
-        "source_policy": "closed_1h_only",
-        "strategy_spec_sha256": "dfad3807da4cbb71ed10edadc1dbb0665f1c6dc75326bf27fa1dc0182b7b130f"
-      }
-    },
-    {
-      "status": "READY",
-      "symbol": "XEC",
-      "regime": "HIGH_FLOW",
-      "current_features": {
-        "trend": -1,
-        "momentum": 0.43478260869564966,
-        "rsi": 50.0,
-        "volume_ratio": 3.3094018163427563,
-        "distance_ema20": 0.16691358323259742,
-        "range_position": 0.4999999999999947,
-        "price": 4.62e-06
-      },
-      "hypotheses": {
-        "BULLISH": {
+        },
+        "BEARISH": {
           "analogues": 80,
           "forward": {
             "6": {
               "samples": 80,
               "hit_rate": 0.3375,
-              "mean_signed_return": -0.5216
+              "mean_signed_return": -0.9261
             },
             "12": {
               "samples": 80,
-              "hit_rate": 0.4875,
-              "mean_signed_return": -0.4553
+              "hit_rate": 0.2875,
+              "mean_signed_return": -2.8303
             },
             "24": {
               "samples": 80,
-              "hit_rate": 0.4375,
-              "mean_signed_return": -0.9259
+              "hit_rate": 0.1625,
+              "mean_signed_return": -5.2907
             },
             "predictivity": {
               "minimum_events": 30,
@@ -287,881 +1882,31 @@
                   "feature": "trend_aligned",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.3965,
-                    "mean_signed_return": -0.1874
-                  },
-                  "conditional": {
-                    "samples": 253,
-                    "hit_rate": 0.2925,
-                    "mean_signed_return": -1.5336
-                  },
-                  "lift": -0.104,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "momentum_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.3965,
-                    "mean_signed_return": -0.1874
-                  },
-                  "conditional": {
-                    "samples": 225,
-                    "hit_rate": 0.3911,
-                    "mean_signed_return": 0.1542
-                  },
-                  "lift": -0.0054,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "volume_expansion",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.3965,
-                    "mean_signed_return": -0.1874
-                  },
-                  "conditional": {
-                    "samples": 140,
-                    "hit_rate": 0.3357,
-                    "mean_signed_return": -1.5523
-                  },
-                  "lift": -0.0608,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "rsi_not_extreme",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.3965,
-                    "mean_signed_return": -0.1874
-                  },
-                  "conditional": {
-                    "samples": 536,
-                    "hit_rate": 0.4104,
-                    "mean_signed_return": -0.1004
-                  },
-                  "lift": 0.0139,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "near_ema20",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.3965,
-                    "mean_signed_return": -0.1874
-                  },
-                  "conditional": {
-                    "samples": 551,
-                    "hit_rate": 0.392,
-                    "mean_signed_return": -0.2386
-                  },
-                  "lift": -0.0045,
-                  "eligible": true,
-                  "predictive": false
-                }
-              ],
-              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
-              "trusted_features": [],
-              "candidate_features": []
-            }
-          }
-        },
-        "BEARISH": {
-          "analogues": 80,
-          "forward": {
-            "6": {
-              "samples": 80,
-              "hit_rate": 0.6,
-              "mean_signed_return": 0.5216
-            },
-            "12": {
-              "samples": 80,
-              "hit_rate": 0.4875,
-              "mean_signed_return": 0.4553
-            },
-            "24": {
-              "samples": 80,
-              "hit_rate": 0.55,
-              "mean_signed_return": 0.9259
-            },
-            "predictivity": {
-              "minimum_events": 30,
-              "audits": [
-                {
-                  "feature": "trend_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5878,
-                    "mean_signed_return": 0.1874
-                  },
-                  "conditional": {
-                    "samples": 322,
-                    "hit_rate": 0.5031,
-                    "mean_signed_return": -0.8703
-                  },
-                  "lift": -0.0847,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "momentum_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5878,
-                    "mean_signed_return": 0.1874
-                  },
-                  "conditional": {
-                    "samples": 313,
-                    "hit_rate": 0.5847,
-                    "mean_signed_return": 0.3576
-                  },
-                  "lift": -0.0031,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "volume_expansion",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5878,
-                    "mean_signed_return": 0.1874
-                  },
-                  "conditional": {
-                    "samples": 140,
-                    "hit_rate": 0.6429,
-                    "mean_signed_return": 1.5523
-                  },
-                  "lift": 0.0551,
-                  "eligible": true,
-                  "predictive": true
-                },
-                {
-                  "feature": "rsi_not_extreme",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5878,
-                    "mean_signed_return": 0.1874
-                  },
-                  "conditional": {
-                    "samples": 500,
-                    "hit_rate": 0.612,
-                    "mean_signed_return": 0.5808
-                  },
-                  "lift": 0.0242,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "near_ema20",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5878,
-                    "mean_signed_return": 0.1874
-                  },
-                  "conditional": {
-                    "samples": 551,
-                    "hit_rate": 0.5917,
-                    "mean_signed_return": 0.2386
-                  },
-                  "lift": 0.0039,
-                  "eligible": true,
-                  "predictive": false
-                }
-              ],
-              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
-              "trusted_features": [],
-              "candidate_features": [
-                "volume_expansion"
-              ]
-            }
-          }
-        }
-      },
-      "decision": "BEARISH",
-      "decision_rule": "WAIT unless competing sides separate by >5pp average analogue hit rate; historical feature audits are exploratory associations, not out-of-sample proof.",
-      "as_of": "2026-12-27T01:00:00+00:00",
-      "market_data_provenance": {
-        "provider": "Binance Spot Market Data API",
-        "endpoint": "https://data-api.binance.vision/api/v3/klines",
-        "instrument": "XECUSDT",
-        "interval": "1h",
-        "closed_candle_open_time": "2026-12-27T00:00:00+00:00",
-        "closed_candle_as_of": "2026-12-27T01:00:00+00:00",
-        "retrieved_at": "2026-12-27T01:57:43.628927+00:00",
-        "source_policy": "closed_1h_only",
-        "strategy_spec_sha256": "dfad3807da4cbb71ed10edadc1dbb0665f1c6dc75326bf27fa1dc0182b7b130f"
-      }
-    },
-    {
-      "status": "READY",
-      "symbol": "GLM",
-      "regime": "HIGH_FLOW",
-      "current_features": {
-        "trend": -1,
-        "momentum": 2.1917808219178214,
-        "rsi": 68.74999999999986,
-        "volume_ratio": 21.243219513881577,
-        "distance_ema20": 1.9390593693321856,
-        "range_position": 0.8965517241379328,
-        "price": 0.0746
-      },
-      "hypotheses": {
-        "BULLISH": {
-          "analogues": 80,
-          "forward": {
-            "6": {
-              "samples": 80,
-              "hit_rate": 0.4125,
-              "mean_signed_return": -0.1339
-            },
-            "12": {
-              "samples": 80,
-              "hit_rate": 0.35,
-              "mean_signed_return": -0.5706
-            },
-            "24": {
-              "samples": 80,
-              "hit_rate": 0.35,
-              "mean_signed_return": -1.4386
-            },
-            "predictivity": {
-              "minimum_events": 30,
-              "audits": [
-                {
-                  "feature": "trend_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4209,
-                    "mean_signed_return": -0.8522
-                  },
-                  "conditional": {
-                    "samples": 252,
-                    "hit_rate": 0.3651,
-                    "mean_signed_return": -0.9913
-                  },
-                  "lift": -0.0558,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "momentum_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4209,
-                    "mean_signed_return": -0.8522
-                  },
-                  "conditional": {
-                    "samples": 253,
-                    "hit_rate": 0.4545,
-                    "mean_signed_return": -0.5988
-                  },
-                  "lift": 0.0336,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "volume_expansion",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4209,
-                    "mean_signed_return": -0.8522
-                  },
-                  "conditional": {
-                    "samples": 163,
-                    "hit_rate": 0.3374,
-                    "mean_signed_return": -1.5299
-                  },
-                  "lift": -0.0835,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "rsi_not_extreme",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4209,
-                    "mean_signed_return": -0.8522
-                  },
-                  "conditional": {
-                    "samples": 522,
-                    "hit_rate": 0.4349,
-                    "mean_signed_return": -0.8281
-                  },
-                  "lift": 0.014,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "near_ema20",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4209,
-                    "mean_signed_return": -0.8522
-                  },
-                  "conditional": {
-                    "samples": 565,
-                    "hit_rate": 0.4195,
-                    "mean_signed_return": -0.8999
-                  },
-                  "lift": -0.0014,
-                  "eligible": true,
-                  "predictive": false
-                }
-              ],
-              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
-              "trusted_features": [],
-              "candidate_features": []
-            }
-          }
-        },
-        "BEARISH": {
-          "analogues": 80,
-          "forward": {
-            "6": {
-              "samples": 80,
-              "hit_rate": 0.5375,
-              "mean_signed_return": 0.1339
-            },
-            "12": {
-              "samples": 80,
-              "hit_rate": 0.6125,
-              "mean_signed_return": 0.5706
-            },
-            "24": {
-              "samples": 80,
-              "hit_rate": 0.65,
-              "mean_signed_return": 1.4386
-            },
-            "predictivity": {
-              "minimum_events": 30,
-              "audits": [
-                {
-                  "feature": "trend_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5617,
-                    "mean_signed_return": 0.8522
-                  },
-                  "conditional": {
-                    "samples": 323,
-                    "hit_rate": 0.5139,
-                    "mean_signed_return": 0.7436
-                  },
-                  "lift": -0.0478,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "momentum_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5617,
-                    "mean_signed_return": 0.8522
-                  },
-                  "conditional": {
-                    "samples": 301,
-                    "hit_rate": 0.5814,
-                    "mean_signed_return": 1.0427
-                  },
-                  "lift": 0.0197,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "volume_expansion",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5617,
-                    "mean_signed_return": 0.8522
-                  },
-                  "conditional": {
-                    "samples": 163,
-                    "hit_rate": 0.638,
-                    "mean_signed_return": 1.5299
-                  },
-                  "lift": 0.0763,
-                  "eligible": true,
-                  "predictive": true
-                },
-                {
-                  "feature": "rsi_not_extreme",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5617,
-                    "mean_signed_return": 0.8522
-                  },
-                  "conditional": {
-                    "samples": 471,
-                    "hit_rate": 0.569,
-                    "mean_signed_return": 0.8655
-                  },
-                  "lift": 0.0073,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "near_ema20",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5617,
-                    "mean_signed_return": 0.8522
-                  },
-                  "conditional": {
-                    "samples": 565,
-                    "hit_rate": 0.5628,
-                    "mean_signed_return": 0.8999
-                  },
-                  "lift": 0.0011,
-                  "eligible": true,
-                  "predictive": false
-                }
-              ],
-              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
-              "trusted_features": [],
-              "candidate_features": [
-                "volume_expansion"
-              ]
-            }
-          }
-        }
-      },
-      "decision": "BEARISH",
-      "decision_rule": "WAIT unless competing sides separate by >5pp average analogue hit rate; historical feature audits are exploratory associations, not out-of-sample proof.",
-      "as_of": "2026-12-27T01:00:00+00:00",
-      "market_data_provenance": {
-        "provider": "Binance Spot Market Data API",
-        "endpoint": "https://data-api.binance.vision/api/v3/klines",
-        "instrument": "GLMUSDT",
-        "interval": "1h",
-        "closed_candle_open_time": "2026-12-27T00:00:00+00:00",
-        "closed_candle_as_of": "2026-12-27T01:00:00+00:00",
-        "retrieved_at": "2026-12-27T01:57:44.900760+00:00",
-        "source_policy": "closed_1h_only",
-        "strategy_spec_sha256": "dfad3807da4cbb71ed10edadc1dbb0665f1c6dc75326bf27fa1dc0182b7b130f"
-      }
-    },
-    {
-      "status": "READY",
-      "symbol": "LSK",
-      "regime": "HIGH_FLOW",
-      "current_features": {
-        "trend": -1,
-        "momentum": 0.2595155709342656,
-        "rsi": 41.071428571428505,
-        "volume_ratio": 3.783308063311409,
-        "distance_ema20": -0.6543890007350672,
-        "range_position": 0.2222222222222222,
-        "price": 0.1159
-      },
-      "hypotheses": {
-        "BULLISH": {
-          "analogues": 80,
-          "forward": {
-            "6": {
-              "samples": 80,
-              "hit_rate": 0.4875,
-              "mean_signed_return": 0.5754
-            },
-            "12": {
-              "samples": 80,
-              "hit_rate": 0.4875,
-              "mean_signed_return": 0.1881
-            },
-            "24": {
-              "samples": 80,
-              "hit_rate": 0.4625,
-              "mean_signed_return": -1.5423
-            },
-            "predictivity": {
-              "minimum_events": 30,
-              "audits": [
-                {
-                  "feature": "trend_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4835,
-                    "mean_signed_return": -0.3708
-                  },
-                  "conditional": {
-                    "samples": 298,
-                    "hit_rate": 0.4933,
-                    "mean_signed_return": 0.5714
-                  },
-                  "lift": 0.0098,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "momentum_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4835,
-                    "mean_signed_return": -0.3708
-                  },
-                  "conditional": {
-                    "samples": 258,
-                    "hit_rate": 0.4961,
-                    "mean_signed_return": 0.1526
-                  },
-                  "lift": 0.0126,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "volume_expansion",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4835,
-                    "mean_signed_return": -0.3708
-                  },
-                  "conditional": {
-                    "samples": 140,
-                    "hit_rate": 0.5,
-                    "mean_signed_return": -0.4696
-                  },
-                  "lift": 0.0165,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "rsi_not_extreme",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4835,
-                    "mean_signed_return": -0.3708
-                  },
-                  "conditional": {
-                    "samples": 527,
-                    "hit_rate": 0.4763,
-                    "mean_signed_return": -0.4031
-                  },
-                  "lift": -0.0072,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "near_ema20",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4835,
-                    "mean_signed_return": -0.3708
-                  },
-                  "conditional": {
-                    "samples": 557,
-                    "hit_rate": 0.4847,
-                    "mean_signed_return": -0.374
-                  },
-                  "lift": 0.0012,
-                  "eligible": true,
-                  "predictive": false
-                }
-              ],
-              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
-              "trusted_features": [],
-              "candidate_features": []
-            }
-          }
-        },
-        "BEARISH": {
-          "analogues": 80,
-          "forward": {
-            "6": {
-              "samples": 80,
-              "hit_rate": 0.475,
-              "mean_signed_return": -0.5754
-            },
-            "12": {
-              "samples": 80,
-              "hit_rate": 0.5125,
-              "mean_signed_return": -0.1881
-            },
-            "24": {
-              "samples": 80,
-              "hit_rate": 0.5375,
-              "mean_signed_return": 1.5423
-            },
-            "predictivity": {
-              "minimum_events": 30,
-              "audits": [
-                {
-                  "feature": "trend_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.513,
-                    "mean_signed_return": 0.3708
-                  },
-                  "conditional": {
-                    "samples": 277,
-                    "hit_rate": 0.5235,
-                    "mean_signed_return": 1.3844
-                  },
-                  "lift": 0.0105,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "momentum_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.513,
-                    "mean_signed_return": 0.3708
-                  },
-                  "conditional": {
-                    "samples": 302,
-                    "hit_rate": 0.5199,
-                    "mean_signed_return": 0.8257
-                  },
-                  "lift": 0.0069,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "volume_expansion",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.513,
-                    "mean_signed_return": 0.3708
-                  },
-                  "conditional": {
-                    "samples": 140,
-                    "hit_rate": 0.5,
-                    "mean_signed_return": 0.4696
-                  },
-                  "lift": -0.013,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "rsi_not_extreme",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.513,
-                    "mean_signed_return": 0.3708
-                  },
-                  "conditional": {
-                    "samples": 484,
-                    "hit_rate": 0.4876,
-                    "mean_signed_return": 0.066
-                  },
-                  "lift": -0.0254,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "near_ema20",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.513,
-                    "mean_signed_return": 0.3708
-                  },
-                  "conditional": {
-                    "samples": 557,
-                    "hit_rate": 0.5117,
-                    "mean_signed_return": 0.374
-                  },
-                  "lift": -0.0013,
-                  "eligible": true,
-                  "predictive": false
-                }
-              ],
-              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
-              "trusted_features": [],
-              "candidate_features": []
-            }
-          }
-        }
-      },
-      "decision": "WAIT",
-      "decision_rule": "WAIT unless competing sides separate by >5pp average analogue hit rate; historical feature audits are exploratory associations, not out-of-sample proof.",
-      "as_of": "2026-12-27T01:00:00+00:00",
-      "market_data_provenance": {
-        "provider": "Binance Spot Market Data API",
-        "endpoint": "https://data-api.binance.vision/api/v3/klines",
-        "instrument": "LSKUSDT",
-        "interval": "1h",
-        "closed_candle_open_time": "2026-12-27T00:00:00+00:00",
-        "closed_candle_as_of": "2026-12-27T01:00:00+00:00",
-        "retrieved_at": "2026-12-27T01:57:46.160479+00:00",
-        "source_policy": "closed_1h_only",
-        "strategy_spec_sha256": "dfad3807da4cbb71ed10edadc1dbb0665f1c6dc75326bf27fa1dc0182b7b130f"
-      }
-    },
-    {
-      "status": "READY",
-      "symbol": "RLUSD",
-      "regime": "HIGH_FLOW",
-      "current_features": {
-        "trend": 1,
-        "momentum": -0.029973024278151517,
-        "rsi": 33.33333333333333,
-        "volume_ratio": 5.803576843482913,
-        "distance_ema20": -0.01479285935966912,
-        "range_position": 0.25,
-        "price": 1.0006
-      },
-      "hypotheses": {
-        "BULLISH": {
-          "analogues": 80,
-          "forward": {
-            "6": {
-              "samples": 80,
-              "hit_rate": 0.4,
-              "mean_signed_return": 0.0011
-            },
-            "12": {
-              "samples": 80,
-              "hit_rate": 0.425,
-              "mean_signed_return": -0.0025
-            },
-            "24": {
-              "samples": 80,
-              "hit_rate": 0.4125,
-              "mean_signed_return": 0.0005
-            },
-            "predictivity": {
-              "minimum_events": 30,
-              "audits": [
-                {
-                  "feature": "trend_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4139,
-                    "mean_signed_return": -0.0017
-                  },
-                  "conditional": {
-                    "samples": 296,
-                    "hit_rate": 0.3649,
-                    "mean_signed_return": -0.0036
-                  },
-                  "lift": -0.049,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "momentum_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4139,
-                    "mean_signed_return": -0.0017
-                  },
-                  "conditional": {
-                    "samples": 202,
-                    "hit_rate": 0.4158,
-                    "mean_signed_return": -0.004
-                  },
-                  "lift": 0.0019,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "volume_expansion",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4139,
-                    "mean_signed_return": -0.0017
-                  },
-                  "conditional": {
-                    "samples": 186,
-                    "hit_rate": 0.4409,
-                    "mean_signed_return": 0.0012
-                  },
-                  "lift": 0.027,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "rsi_not_extreme",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4139,
-                    "mean_signed_return": -0.0017
-                  },
-                  "conditional": {
-                    "samples": 556,
-                    "hit_rate": 0.4191,
-                    "mean_signed_return": -0.0017
-                  },
-                  "lift": 0.0052,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "near_ema20",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4139,
-                    "mean_signed_return": -0.0017
-                  },
-                  "conditional": {
-                    "samples": 575,
-                    "hit_rate": 0.4139,
-                    "mean_signed_return": -0.0017
-                  },
-                  "lift": 0.0,
-                  "eligible": true,
-                  "predictive": false
-                }
-              ],
-              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
-              "trusted_features": [],
-              "candidate_features": []
-            }
-          }
-        },
-        "BEARISH": {
-          "analogues": 80,
-          "forward": {
-            "6": {
-              "samples": 80,
-              "hit_rate": 0.35,
-              "mean_signed_return": -0.0011
-            },
-            "12": {
-              "samples": 80,
-              "hit_rate": 0.4375,
-              "mean_signed_return": 0.0025
-            },
-            "24": {
-              "samples": 80,
-              "hit_rate": 0.3875,
-              "mean_signed_return": -0.0005
-            },
-            "predictivity": {
-              "minimum_events": 30,
-              "audits": [
-                {
-                  "feature": "trend_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4313,
-                    "mean_signed_return": 0.0017
-                  },
-                  "conditional": {
-                    "samples": 279,
-                    "hit_rate": 0.3799,
-                    "mean_signed_return": -0.0003
-                  },
-                  "lift": -0.0514,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "momentum_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4313,
-                    "mean_signed_return": 0.0017
+                    "hit_rate": 0.4609,
+                    "mean_signed_return": -0.4016
                   },
                   "conditional": {
                     "samples": 229,
-                    "hit_rate": 0.441,
-                    "mean_signed_return": 0.003
+                    "hit_rate": 0.3712,
+                    "mean_signed_return": -1.5734
                   },
-                  "lift": 0.0097,
+                  "lift": -0.0897,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "momentum_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4609,
+                    "mean_signed_return": -0.4016
+                  },
+                  "conditional": {
+                    "samples": 286,
+                    "hit_rate": 0.479,
+                    "mean_signed_return": -0.1286
+                  },
+                  "lift": 0.0181,
                   "eligible": true,
                   "predictive": false
                 },
@@ -1169,15 +1914,15 @@
                   "feature": "volume_expansion",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.4313,
-                    "mean_signed_return": 0.0017
+                    "hit_rate": 0.4609,
+                    "mean_signed_return": -0.4016
                   },
                   "conditional": {
-                    "samples": 186,
-                    "hit_rate": 0.3817,
-                    "mean_signed_return": -0.0012
+                    "samples": 166,
+                    "hit_rate": 0.506,
+                    "mean_signed_return": 0.1236
                   },
-                  "lift": -0.0496,
+                  "lift": 0.0451,
                   "eligible": true,
                   "predictive": false
                 },
@@ -1185,15 +1930,15 @@
                   "feature": "rsi_not_extreme",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.4313,
-                    "mean_signed_return": 0.0017
+                    "hit_rate": 0.4609,
+                    "mean_signed_return": -0.4016
                   },
                   "conditional": {
-                    "samples": 535,
-                    "hit_rate": 0.4393,
-                    "mean_signed_return": 0.0019
+                    "samples": 512,
+                    "hit_rate": 0.459,
+                    "mean_signed_return": -0.3997
                   },
-                  "lift": 0.008,
+                  "lift": -0.0019,
                   "eligible": true,
                   "predictive": false
                 },
@@ -1201,15 +1946,15 @@
                   "feature": "near_ema20",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.4313,
-                    "mean_signed_return": 0.0017
+                    "hit_rate": 0.4609,
+                    "mean_signed_return": -0.4016
                   },
                   "conditional": {
-                    "samples": 575,
-                    "hit_rate": 0.4313,
-                    "mean_signed_return": 0.0017
+                    "samples": 530,
+                    "hit_rate": 0.4566,
+                    "mean_signed_return": -0.4176
                   },
-                  "lift": 0.0,
+                  "lift": -0.0043,
                   "eligible": true,
                   "predictive": false
                 }
@@ -1221,33 +1966,33 @@
           }
         }
       },
-      "decision": "WAIT",
+      "decision": "BULLISH",
       "decision_rule": "WAIT unless competing sides separate by >5pp average analogue hit rate; historical feature audits are exploratory associations, not out-of-sample proof.",
-      "as_of": "2026-12-27T01:00:00+00:00",
+      "as_of": "2026-12-27T06:00:00+00:00",
       "market_data_provenance": {
         "provider": "Binance Spot Market Data API",
         "endpoint": "https://data-api.binance.vision/api/v3/klines",
-        "instrument": "RLUSDUSDT",
+        "instrument": "SENTUSDT",
         "interval": "1h",
-        "closed_candle_open_time": "2026-12-27T00:00:00+00:00",
-        "closed_candle_as_of": "2026-12-27T01:00:00+00:00",
-        "retrieved_at": "2026-12-27T01:57:47.430750+00:00",
+        "closed_candle_open_time": "2026-12-27T05:00:00+00:00",
+        "closed_candle_as_of": "2026-12-27T06:00:00+00:00",
+        "retrieved_at": "2026-12-27T06:16:06.906548+00:00",
         "source_policy": "closed_1h_only",
         "strategy_spec_sha256": "dfad3807da4cbb71ed10edadc1dbb0665f1c6dc75326bf27fa1dc0182b7b130f"
       }
     },
     {
       "status": "READY",
-      "symbol": "ZKP",
-      "regime": "HIGH_FLOW",
+      "symbol": "BAR",
+      "regime": "RANGE",
       "current_features": {
-        "trend": -1,
-        "momentum": 3.083700440528636,
-        "rsi": 54.545454545454604,
-        "volume_ratio": 23.220644883532014,
-        "distance_ema20": 1.9576182553099786,
-        "range_position": 0.5882352941176475,
-        "price": 0.0234
+        "trend": 1,
+        "momentum": 0.6024096385542244,
+        "rsi": 56.097560975609774,
+        "volume_ratio": 0.9550150299633385,
+        "distance_ema20": 1.4647451772356934,
+        "range_position": 0.37037037037037074,
+        "price": 0.167
       },
       "hypotheses": {
         "BULLISH": {
@@ -1256,17 +2001,17 @@
             "6": {
               "samples": 80,
               "hit_rate": 0.375,
-              "mean_signed_return": -0.6959
+              "mean_signed_return": 0.0515
             },
             "12": {
               "samples": 80,
-              "hit_rate": 0.375,
-              "mean_signed_return": -1.327
+              "hit_rate": 0.4125,
+              "mean_signed_return": 0.131
             },
             "24": {
               "samples": 80,
               "hit_rate": 0.4375,
-              "mean_signed_return": -1.3144
+              "mean_signed_return": 0.0906
             },
             "predictivity": {
               "minimum_events": 30,
@@ -1275,15 +2020,15 @@
                   "feature": "trend_aligned",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.5252,
-                    "mean_signed_return": -0.475
+                    "hit_rate": 0.4296,
+                    "mean_signed_return": -0.4912
                   },
                   "conditional": {
-                    "samples": 306,
-                    "hit_rate": 0.5,
-                    "mean_signed_return": -0.5907
+                    "samples": 234,
+                    "hit_rate": 0.3419,
+                    "mean_signed_return": -0.348
                   },
-                  "lift": -0.0252,
+                  "lift": -0.0877,
                   "eligible": true,
                   "predictive": false
                 },
@@ -1291,15 +2036,15 @@
                   "feature": "momentum_aligned",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.5252,
-                    "mean_signed_return": -0.475
+                    "hit_rate": 0.4296,
+                    "mean_signed_return": -0.4912
                   },
                   "conditional": {
-                    "samples": 264,
-                    "hit_rate": 0.5303,
-                    "mean_signed_return": -0.2482
+                    "samples": 208,
+                    "hit_rate": 0.4135,
+                    "mean_signed_return": -0.497
                   },
-                  "lift": 0.0051,
+                  "lift": -0.0161,
                   "eligible": true,
                   "predictive": false
                 },
@@ -1307,15 +2052,15 @@
                   "feature": "volume_expansion",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.5252,
-                    "mean_signed_return": -0.475
+                    "hit_rate": 0.4296,
+                    "mean_signed_return": -0.4912
                   },
                   "conditional": {
-                    "samples": 139,
-                    "hit_rate": 0.446,
-                    "mean_signed_return": -0.9564
+                    "samples": 130,
+                    "hit_rate": 0.4,
+                    "mean_signed_return": -1.0567
                   },
-                  "lift": -0.0792,
+                  "lift": -0.0296,
                   "eligible": true,
                   "predictive": false
                 },
@@ -1323,15 +2068,15 @@
                   "feature": "rsi_not_extreme",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.5252,
-                    "mean_signed_return": -0.475
+                    "hit_rate": 0.4296,
+                    "mean_signed_return": -0.4912
                   },
                   "conditional": {
-                    "samples": 525,
-                    "hit_rate": 0.5181,
-                    "mean_signed_return": -0.6205
+                    "samples": 533,
+                    "hit_rate": 0.4184,
+                    "mean_signed_return": -0.48
                   },
-                  "lift": -0.0071,
+                  "lift": -0.0112,
                   "eligible": true,
                   "predictive": false
                 },
@@ -1339,15 +2084,15 @@
                   "feature": "near_ema20",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.5252,
-                    "mean_signed_return": -0.475
+                    "hit_rate": 0.4296,
+                    "mean_signed_return": -0.4912
                   },
                   "conditional": {
-                    "samples": 536,
-                    "hit_rate": 0.5261,
-                    "mean_signed_return": -0.5942
+                    "samples": 559,
+                    "hit_rate": 0.4275,
+                    "mean_signed_return": -0.4816
                   },
-                  "lift": 0.0009,
+                  "lift": -0.0021,
                   "eligible": true,
                   "predictive": false
                 }
@@ -1363,18 +2108,18 @@
           "forward": {
             "6": {
               "samples": 80,
-              "hit_rate": 0.575,
-              "mean_signed_return": 0.6959
+              "hit_rate": 0.35,
+              "mean_signed_return": -0.0515
             },
             "12": {
               "samples": 80,
-              "hit_rate": 0.525,
-              "mean_signed_return": 1.327
+              "hit_rate": 0.4125,
+              "mean_signed_return": -0.131
             },
             "24": {
               "samples": 80,
               "hit_rate": 0.45,
-              "mean_signed_return": 1.3144
+              "mean_signed_return": -0.0906
             },
             "predictivity": {
               "minimum_events": 30,
@@ -1383,63 +2128,447 @@
                   "feature": "trend_aligned",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.4174,
-                    "mean_signed_return": 0.475
+                    "hit_rate": 0.4765,
+                    "mean_signed_return": 0.4912
                   },
                   "conditional": {
-                    "samples": 269,
-                    "hit_rate": 0.3941,
-                    "mean_signed_return": 0.3434
+                    "samples": 341,
+                    "hit_rate": 0.4428,
+                    "mean_signed_return": 0.5895
+                  },
+                  "lift": -0.0337,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "momentum_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4765,
+                    "mean_signed_return": 0.4912
+                  },
+                  "conditional": {
+                    "samples": 233,
+                    "hit_rate": 0.4335,
+                    "mean_signed_return": 0.3734
+                  },
+                  "lift": -0.043,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "volume_expansion",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4765,
+                    "mean_signed_return": 0.4912
+                  },
+                  "conditional": {
+                    "samples": 130,
+                    "hit_rate": 0.5154,
+                    "mean_signed_return": 1.0567
+                  },
+                  "lift": 0.0389,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "rsi_not_extreme",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4765,
+                    "mean_signed_return": 0.4912
+                  },
+                  "conditional": {
+                    "samples": 515,
+                    "hit_rate": 0.4854,
+                    "mean_signed_return": 0.6
+                  },
+                  "lift": 0.0089,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "near_ema20",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4765,
+                    "mean_signed_return": 0.4912
+                  },
+                  "conditional": {
+                    "samples": 559,
+                    "hit_rate": 0.4758,
+                    "mean_signed_return": 0.4816
+                  },
+                  "lift": -0.0007,
+                  "eligible": true,
+                  "predictive": false
+                }
+              ],
+              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
+              "trusted_features": [],
+              "candidate_features": []
+            }
+          }
+        }
+      },
+      "decision": "WAIT",
+      "decision_rule": "WAIT unless competing sides separate by >5pp average analogue hit rate; historical feature audits are exploratory associations, not out-of-sample proof.",
+      "as_of": "2026-12-27T06:00:00+00:00",
+      "market_data_provenance": {
+        "provider": "Binance Spot Market Data API",
+        "endpoint": "https://data-api.binance.vision/api/v3/klines",
+        "instrument": "BARUSDT",
+        "interval": "1h",
+        "closed_candle_open_time": "2026-12-27T05:00:00+00:00",
+        "closed_candle_as_of": "2026-12-27T06:00:00+00:00",
+        "retrieved_at": "2026-12-27T06:16:08.364200+00:00",
+        "source_policy": "closed_1h_only",
+        "strategy_spec_sha256": "dfad3807da4cbb71ed10edadc1dbb0665f1c6dc75326bf27fa1dc0182b7b130f"
+      }
+    },
+    {
+      "status": "READY",
+      "symbol": "OPEN",
+      "regime": "HIGH_FLOW",
+      "current_features": {
+        "trend": 1,
+        "momentum": -1.5645371577575062,
+        "rsi": 24.999999999999815,
+        "volume_ratio": 3.6183786883070947,
+        "distance_ema20": -1.9956122680069632,
+        "range_position": 0.11627906976744201,
+        "price": 0.0755
+      },
+      "hypotheses": {
+        "BULLISH": {
+          "analogues": 80,
+          "forward": {
+            "6": {
+              "samples": 80,
+              "hit_rate": 0.4875,
+              "mean_signed_return": -0.2958
+            },
+            "12": {
+              "samples": 80,
+              "hit_rate": 0.55,
+              "mean_signed_return": -0.1575
+            },
+            "24": {
+              "samples": 80,
+              "hit_rate": 0.55,
+              "mean_signed_return": 0.125
+            },
+            "predictivity": {
+              "minimum_events": 30,
+              "audits": [
+                {
+                  "feature": "trend_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.56,
+                    "mean_signed_return": 0.2418
+                  },
+                  "conditional": {
+                    "samples": 304,
+                    "hit_rate": 0.5691,
+                    "mean_signed_return": 0.6916
+                  },
+                  "lift": 0.0091,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "momentum_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.56,
+                    "mean_signed_return": 0.2418
+                  },
+                  "conditional": {
+                    "samples": 312,
+                    "hit_rate": 0.5353,
+                    "mean_signed_return": 0.3751
+                  },
+                  "lift": -0.0247,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "volume_expansion",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.56,
+                    "mean_signed_return": 0.2418
+                  },
+                  "conditional": {
+                    "samples": 162,
+                    "hit_rate": 0.5926,
+                    "mean_signed_return": 0.6726
+                  },
+                  "lift": 0.0326,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "rsi_not_extreme",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.56,
+                    "mean_signed_return": 0.2418
+                  },
+                  "conditional": {
+                    "samples": 501,
+                    "hit_rate": 0.5269,
+                    "mean_signed_return": -0.132
+                  },
+                  "lift": -0.0331,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "near_ema20",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.56,
+                    "mean_signed_return": 0.2418
+                  },
+                  "conditional": {
+                    "samples": 551,
+                    "hit_rate": 0.559,
+                    "mean_signed_return": 0.2034
+                  },
+                  "lift": -0.001,
+                  "eligible": true,
+                  "predictive": false
+                }
+              ],
+              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
+              "trusted_features": [],
+              "candidate_features": []
+            }
+          }
+        },
+        "BEARISH": {
+          "analogues": 80,
+          "forward": {
+            "6": {
+              "samples": 80,
+              "hit_rate": 0.4375,
+              "mean_signed_return": 0.2958
+            },
+            "12": {
+              "samples": 80,
+              "hit_rate": 0.425,
+              "mean_signed_return": 0.1575
+            },
+            "24": {
+              "samples": 80,
+              "hit_rate": 0.4375,
+              "mean_signed_return": -0.125
+            },
+            "predictivity": {
+              "minimum_events": 30,
+              "audits": [
+                {
+                  "feature": "trend_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4191,
+                    "mean_signed_return": -0.2418
+                  },
+                  "conditional": {
+                    "samples": 271,
+                    "hit_rate": 0.4391,
+                    "mean_signed_return": 0.2629
+                  },
+                  "lift": 0.02,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "momentum_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4191,
+                    "mean_signed_return": -0.2418
+                  },
+                  "conditional": {
+                    "samples": 241,
+                    "hit_rate": 0.4066,
+                    "mean_signed_return": 0.0445
+                  },
+                  "lift": -0.0125,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "volume_expansion",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4191,
+                    "mean_signed_return": -0.2418
+                  },
+                  "conditional": {
+                    "samples": 162,
+                    "hit_rate": 0.4012,
+                    "mean_signed_return": -0.6726
+                  },
+                  "lift": -0.0179,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "rsi_not_extreme",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4191,
+                    "mean_signed_return": -0.2418
+                  },
+                  "conditional": {
+                    "samples": 528,
+                    "hit_rate": 0.4205,
+                    "mean_signed_return": -0.3178
+                  },
+                  "lift": 0.0014,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "near_ema20",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.4191,
+                    "mean_signed_return": -0.2418
+                  },
+                  "conditional": {
+                    "samples": 551,
+                    "hit_rate": 0.4192,
+                    "mean_signed_return": -0.2034
+                  },
+                  "lift": 0.0001,
+                  "eligible": true,
+                  "predictive": false
+                }
+              ],
+              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
+              "trusted_features": [],
+              "candidate_features": []
+            }
+          }
+        }
+      },
+      "decision": "BULLISH",
+      "decision_rule": "WAIT unless competing sides separate by >5pp average analogue hit rate; historical feature audits are exploratory associations, not out-of-sample proof.",
+      "as_of": "2026-12-27T06:00:00+00:00",
+      "market_data_provenance": {
+        "provider": "Binance Spot Market Data API",
+        "endpoint": "https://data-api.binance.vision/api/v3/klines",
+        "instrument": "OPENUSDT",
+        "interval": "1h",
+        "closed_candle_open_time": "2026-12-27T05:00:00+00:00",
+        "closed_candle_as_of": "2026-12-27T06:00:00+00:00",
+        "retrieved_at": "2026-12-27T06:16:09.786619+00:00",
+        "source_policy": "closed_1h_only",
+        "strategy_spec_sha256": "dfad3807da4cbb71ed10edadc1dbb0665f1c6dc75326bf27fa1dc0182b7b130f"
+      }
+    },
+    {
+      "status": "READY",
+      "symbol": "CKB",
+      "regime": "HIGH_FLOW",
+      "current_features": {
+        "trend": -1,
+        "momentum": 0.8000000000000007,
+        "rsi": 31.623931623931696,
+        "volume_ratio": 2.6391706404540503,
+        "distance_ema20": 0.4437475316666495,
+        "range_position": 0.34831460674157344,
+        "price": 0.00126
+      },
+      "hypotheses": {
+        "BULLISH": {
+          "analogues": 80,
+          "forward": {
+            "6": {
+              "samples": 80,
+              "hit_rate": 0.4375,
+              "mean_signed_return": 0.9084
+            },
+            "12": {
+              "samples": 80,
+              "hit_rate": 0.675,
+              "mean_signed_return": 2.9871
+            },
+            "24": {
+              "samples": 80,
+              "hit_rate": 0.675,
+              "mean_signed_return": 2.4209
+            },
+            "predictivity": {
+              "minimum_events": 30,
+              "audits": [
+                {
+                  "feature": "trend_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5774,
+                    "mean_signed_return": 2.8654
+                  },
+                  "conditional": {
+                    "samples": 334,
+                    "hit_rate": 0.6018,
+                    "mean_signed_return": 4.6822
+                  },
+                  "lift": 0.0244,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "momentum_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5774,
+                    "mean_signed_return": 2.8654
+                  },
+                  "conditional": {
+                    "samples": 270,
+                    "hit_rate": 0.5111,
+                    "mean_signed_return": 2.2212
+                  },
+                  "lift": -0.0663,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "volume_expansion",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5774,
+                    "mean_signed_return": 2.8654
+                  },
+                  "conditional": {
+                    "samples": 148,
+                    "hit_rate": 0.5541,
+                    "mean_signed_return": 3.4051
                   },
                   "lift": -0.0233,
                   "eligible": true,
                   "predictive": false
                 },
                 {
-                  "feature": "momentum_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4174,
-                    "mean_signed_return": 0.475
-                  },
-                  "conditional": {
-                    "samples": 259,
-                    "hit_rate": 0.444,
-                    "mean_signed_return": 0.8515
-                  },
-                  "lift": 0.0266,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "volume_expansion",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4174,
-                    "mean_signed_return": 0.475
-                  },
-                  "conditional": {
-                    "samples": 139,
-                    "hit_rate": 0.4532,
-                    "mean_signed_return": 0.9564
-                  },
-                  "lift": 0.0358,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
                   "feature": "rsi_not_extreme",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.4174,
-                    "mean_signed_return": 0.475
+                    "hit_rate": 0.5774,
+                    "mean_signed_return": 2.8654
                   },
                   "conditional": {
-                    "samples": 514,
-                    "hit_rate": 0.4125,
-                    "mean_signed_return": 0.4575
+                    "samples": 518,
+                    "hit_rate": 0.6042,
+                    "mean_signed_return": 3.4024
                   },
-                  "lift": -0.0049,
+                  "lift": 0.0268,
                   "eligible": true,
                   "predictive": false
                 },
@@ -1447,153 +2576,15 @@
                   "feature": "near_ema20",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.4174,
-                    "mean_signed_return": 0.475
+                    "hit_rate": 0.5774,
+                    "mean_signed_return": 2.8654
                   },
                   "conditional": {
-                    "samples": 536,
-                    "hit_rate": 0.4216,
-                    "mean_signed_return": 0.5942
+                    "samples": 463,
+                    "hit_rate": 0.6177,
+                    "mean_signed_return": 3.2434
                   },
-                  "lift": 0.0042,
-                  "eligible": true,
-                  "predictive": false
-                }
-              ],
-              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
-              "trusted_features": [],
-              "candidate_features": []
-            }
-          }
-        }
-      },
-      "decision": "BEARISH",
-      "decision_rule": "WAIT unless competing sides separate by >5pp average analogue hit rate; historical feature audits are exploratory associations, not out-of-sample proof.",
-      "as_of": "2026-12-27T01:00:00+00:00",
-      "market_data_provenance": {
-        "provider": "Binance Spot Market Data API",
-        "endpoint": "https://data-api.binance.vision/api/v3/klines",
-        "instrument": "ZKPUSDT",
-        "interval": "1h",
-        "closed_candle_open_time": "2026-12-27T00:00:00+00:00",
-        "closed_candle_as_of": "2026-12-27T01:00:00+00:00",
-        "retrieved_at": "2026-12-27T01:57:48.691044+00:00",
-        "source_policy": "closed_1h_only",
-        "strategy_spec_sha256": "dfad3807da4cbb71ed10edadc1dbb0665f1c6dc75326bf27fa1dc0182b7b130f"
-      }
-    },
-    {
-      "status": "READY",
-      "symbol": "RWUSD",
-      "regime": "RANGE",
-      "current_features": {
-        "trend": 1,
-        "momentum": -0.010002000400077815,
-        "rsi": 46.15384615384615,
-        "volume_ratio": 0.424589294874325,
-        "distance_ema20": -0.006862974687416035,
-        "range_position": 0.3333333333333333,
-        "price": 0.9997
-      },
-      "hypotheses": {
-        "BULLISH": {
-          "analogues": 80,
-          "forward": {
-            "6": {
-              "samples": 80,
-              "hit_rate": 0.275,
-              "mean_signed_return": 0.001
-            },
-            "12": {
-              "samples": 80,
-              "hit_rate": 0.275,
-              "mean_signed_return": -0.0001
-            },
-            "24": {
-              "samples": 80,
-              "hit_rate": 0.35,
-              "mean_signed_return": 0.0004
-            },
-            "predictivity": {
-              "minimum_events": 30,
-              "audits": [
-                {
-                  "feature": "trend_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.3183,
-                    "mean_signed_return": -0.001
-                  },
-                  "conditional": {
-                    "samples": 266,
-                    "hit_rate": 0.2857,
-                    "mean_signed_return": -0.0015
-                  },
-                  "lift": -0.0326,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "momentum_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.3183,
-                    "mean_signed_return": -0.001
-                  },
-                  "conditional": {
-                    "samples": 163,
-                    "hit_rate": 0.135,
-                    "mean_signed_return": -0.0088
-                  },
-                  "lift": -0.1833,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "volume_expansion",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.3183,
-                    "mean_signed_return": -0.001
-                  },
-                  "conditional": {
-                    "samples": 152,
-                    "hit_rate": 0.3026,
-                    "mean_signed_return": 0.0001
-                  },
-                  "lift": -0.0157,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "rsi_not_extreme",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.3183,
-                    "mean_signed_return": -0.001
-                  },
-                  "conditional": {
-                    "samples": 569,
-                    "hit_rate": 0.3216,
-                    "mean_signed_return": -0.0009
-                  },
-                  "lift": 0.0033,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "near_ema20",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.3183,
-                    "mean_signed_return": -0.001
-                  },
-                  "conditional": {
-                    "samples": 575,
-                    "hit_rate": 0.3183,
-                    "mean_signed_return": -0.001
-                  },
-                  "lift": 0.0,
+                  "lift": 0.0403,
                   "eligible": true,
                   "predictive": false
                 }
@@ -1609,18 +2600,18 @@
           "forward": {
             "6": {
               "samples": 80,
-              "hit_rate": 0.2,
-              "mean_signed_return": -0.001
+              "hit_rate": 0.5625,
+              "mean_signed_return": -0.9084
             },
             "12": {
               "samples": 80,
-              "hit_rate": 0.275,
-              "mean_signed_return": 0.0001
+              "hit_rate": 0.325,
+              "mean_signed_return": -2.9871
             },
             "24": {
               "samples": 80,
-              "hit_rate": 0.225,
-              "mean_signed_return": -0.0004
+              "hit_rate": 0.3,
+              "mean_signed_return": -2.4209
             },
             "predictivity": {
               "minimum_events": 30,
@@ -1629,15 +2620,15 @@
                   "feature": "trend_aligned",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.3513,
-                    "mean_signed_return": 0.001
+                    "hit_rate": 0.4139,
+                    "mean_signed_return": -2.8654
                   },
                   "conditional": {
-                    "samples": 309,
-                    "hit_rate": 0.3528,
-                    "mean_signed_return": 0.0006
+                    "samples": 241,
+                    "hit_rate": 0.444,
+                    "mean_signed_return": -0.3476
                   },
-                  "lift": 0.0015,
+                  "lift": 0.0301,
                   "eligible": true,
                   "predictive": false
                 },
@@ -1645,15 +2636,15 @@
                   "feature": "momentum_aligned",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.3513,
-                    "mean_signed_return": 0.001
+                    "hit_rate": 0.4139,
+                    "mean_signed_return": -2.8654
                   },
                   "conditional": {
-                    "samples": 167,
-                    "hit_rate": 0.1737,
-                    "mean_signed_return": -0.0044
+                    "samples": 297,
+                    "hit_rate": 0.3434,
+                    "mean_signed_return": -3.4574
                   },
-                  "lift": -0.1776,
+                  "lift": -0.0705,
                   "eligible": true,
                   "predictive": false
                 },
@@ -1661,15 +2652,15 @@
                   "feature": "volume_expansion",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.3513,
-                    "mean_signed_return": 0.001
+                    "hit_rate": 0.4139,
+                    "mean_signed_return": -2.8654
                   },
                   "conditional": {
-                    "samples": 152,
-                    "hit_rate": 0.3092,
-                    "mean_signed_return": -0.0001
+                    "samples": 148,
+                    "hit_rate": 0.4459,
+                    "mean_signed_return": -3.4051
                   },
-                  "lift": -0.0421,
+                  "lift": 0.032,
                   "eligible": true,
                   "predictive": false
                 },
@@ -1677,15 +2668,15 @@
                   "feature": "rsi_not_extreme",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.3513,
-                    "mean_signed_return": 0.001
+                    "hit_rate": 0.4139,
+                    "mean_signed_return": -2.8654
                   },
                   "conditional": {
-                    "samples": 563,
-                    "hit_rate": 0.3588,
-                    "mean_signed_return": 0.0012
+                    "samples": 507,
+                    "hit_rate": 0.4201,
+                    "mean_signed_return": -3.0614
                   },
-                  "lift": 0.0075,
+                  "lift": 0.0062,
                   "eligible": true,
                   "predictive": false
                 },
@@ -1693,15 +2684,15 @@
                   "feature": "near_ema20",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.3513,
-                    "mean_signed_return": 0.001
+                    "hit_rate": 0.4139,
+                    "mean_signed_return": -2.8654
                   },
                   "conditional": {
-                    "samples": 575,
-                    "hit_rate": 0.3513,
-                    "mean_signed_return": 0.001
+                    "samples": 463,
+                    "hit_rate": 0.3715,
+                    "mean_signed_return": -3.2434
                   },
-                  "lift": 0.0,
+                  "lift": -0.0424,
                   "eligible": true,
                   "predictive": false
                 }
@@ -1715,525 +2706,31 @@
       },
       "decision": "BULLISH",
       "decision_rule": "WAIT unless competing sides separate by >5pp average analogue hit rate; historical feature audits are exploratory associations, not out-of-sample proof.",
-      "as_of": "2026-12-27T01:00:00+00:00",
+      "as_of": "2026-12-27T06:00:00+00:00",
       "market_data_provenance": {
         "provider": "Binance Spot Market Data API",
         "endpoint": "https://data-api.binance.vision/api/v3/klines",
-        "instrument": "RWUSDUSDT",
+        "instrument": "CKBUSDT",
         "interval": "1h",
-        "closed_candle_open_time": "2026-12-27T00:00:00+00:00",
-        "closed_candle_as_of": "2026-12-27T01:00:00+00:00",
-        "retrieved_at": "2026-12-27T01:57:49.951243+00:00",
+        "closed_candle_open_time": "2026-12-27T05:00:00+00:00",
+        "closed_candle_as_of": "2026-12-27T06:00:00+00:00",
+        "retrieved_at": "2026-12-27T06:16:11.251235+00:00",
         "source_policy": "closed_1h_only",
         "strategy_spec_sha256": "dfad3807da4cbb71ed10edadc1dbb0665f1c6dc75326bf27fa1dc0182b7b130f"
       }
     },
     {
       "status": "READY",
-      "symbol": "MIRA",
-      "regime": "HIGH_FLOW",
-      "current_features": {
-        "trend": -1,
-        "momentum": 3.0878859857482066,
-        "rsi": 74.48979591836732,
-        "volume_ratio": 6.622158009273397,
-        "distance_ema20": 2.5465067844663514,
-        "range_position": 0.8787878787878787,
-        "price": 0.02604
-      },
-      "hypotheses": {
-        "BULLISH": {
-          "analogues": 80,
-          "forward": {
-            "6": {
-              "samples": 80,
-              "hit_rate": 0.4375,
-              "mean_signed_return": 0.5407
-            },
-            "12": {
-              "samples": 80,
-              "hit_rate": 0.4,
-              "mean_signed_return": 0.4293
-            },
-            "24": {
-              "samples": 80,
-              "hit_rate": 0.4375,
-              "mean_signed_return": -0.2434
-            },
-            "predictivity": {
-              "minimum_events": 30,
-              "audits": [
-                {
-                  "feature": "trend_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4904,
-                    "mean_signed_return": -0.3056
-                  },
-                  "conditional": {
-                    "samples": 279,
-                    "hit_rate": 0.4122,
-                    "mean_signed_return": -1.3828
-                  },
-                  "lift": -0.0782,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "momentum_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4904,
-                    "mean_signed_return": -0.3056
-                  },
-                  "conditional": {
-                    "samples": 256,
-                    "hit_rate": 0.5195,
-                    "mean_signed_return": -0.3501
-                  },
-                  "lift": 0.0291,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "volume_expansion",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4904,
-                    "mean_signed_return": -0.3056
-                  },
-                  "conditional": {
-                    "samples": 130,
-                    "hit_rate": 0.4154,
-                    "mean_signed_return": -1.8316
-                  },
-                  "lift": -0.075,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "rsi_not_extreme",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4904,
-                    "mean_signed_return": -0.3056
-                  },
-                  "conditional": {
-                    "samples": 529,
-                    "hit_rate": 0.4764,
-                    "mean_signed_return": -0.2535
-                  },
-                  "lift": -0.014,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "near_ema20",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4904,
-                    "mean_signed_return": -0.3056
-                  },
-                  "conditional": {
-                    "samples": 501,
-                    "hit_rate": 0.515,
-                    "mean_signed_return": 0.4233
-                  },
-                  "lift": 0.0246,
-                  "eligible": true,
-                  "predictive": false
-                }
-              ],
-              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
-              "trusted_features": [],
-              "candidate_features": []
-            }
-          }
-        },
-        "BEARISH": {
-          "analogues": 80,
-          "forward": {
-            "6": {
-              "samples": 80,
-              "hit_rate": 0.55,
-              "mean_signed_return": -0.5407
-            },
-            "12": {
-              "samples": 80,
-              "hit_rate": 0.6,
-              "mean_signed_return": -0.4293
-            },
-            "24": {
-              "samples": 80,
-              "hit_rate": 0.5625,
-              "mean_signed_return": 0.2434
-            },
-            "predictivity": {
-              "minimum_events": 30,
-              "audits": [
-                {
-                  "feature": "trend_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5078,
-                    "mean_signed_return": 0.3056
-                  },
-                  "conditional": {
-                    "samples": 296,
-                    "hit_rate": 0.4358,
-                    "mean_signed_return": -0.7097
-                  },
-                  "lift": -0.072,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "momentum_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5078,
-                    "mean_signed_return": 0.3056
-                  },
-                  "conditional": {
-                    "samples": 317,
-                    "hit_rate": 0.5363,
-                    "mean_signed_return": 0.394
-                  },
-                  "lift": 0.0285,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "volume_expansion",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5078,
-                    "mean_signed_return": 0.3056
-                  },
-                  "conditional": {
-                    "samples": 130,
-                    "hit_rate": 0.5846,
-                    "mean_signed_return": 1.8316
-                  },
-                  "lift": 0.0768,
-                  "eligible": true,
-                  "predictive": true
-                },
-                {
-                  "feature": "rsi_not_extreme",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5078,
-                    "mean_signed_return": 0.3056
-                  },
-                  "conditional": {
-                    "samples": 465,
-                    "hit_rate": 0.4903,
-                    "mean_signed_return": 0.7071
-                  },
-                  "lift": -0.0175,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "near_ema20",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5078,
-                    "mean_signed_return": 0.3056
-                  },
-                  "conditional": {
-                    "samples": 501,
-                    "hit_rate": 0.483,
-                    "mean_signed_return": -0.4233
-                  },
-                  "lift": -0.0248,
-                  "eligible": true,
-                  "predictive": false
-                }
-              ],
-              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
-              "trusted_features": [],
-              "candidate_features": [
-                "volume_expansion"
-              ]
-            }
-          }
-        }
-      },
-      "decision": "BEARISH",
-      "decision_rule": "WAIT unless competing sides separate by >5pp average analogue hit rate; historical feature audits are exploratory associations, not out-of-sample proof.",
-      "as_of": "2026-12-27T01:00:00+00:00",
-      "market_data_provenance": {
-        "provider": "Binance Spot Market Data API",
-        "endpoint": "https://data-api.binance.vision/api/v3/klines",
-        "instrument": "MIRAUSDT",
-        "interval": "1h",
-        "closed_candle_open_time": "2026-12-27T00:00:00+00:00",
-        "closed_candle_as_of": "2026-12-27T01:00:00+00:00",
-        "retrieved_at": "2026-12-27T01:57:51.214904+00:00",
-        "source_policy": "closed_1h_only",
-        "strategy_spec_sha256": "dfad3807da4cbb71ed10edadc1dbb0665f1c6dc75326bf27fa1dc0182b7b130f"
-      }
-    },
-    {
-      "status": "READY",
-      "symbol": "KERNEL",
-      "regime": "HIGH_FLOW",
-      "current_features": {
-        "trend": -1,
-        "momentum": 0.6637168141592875,
-        "rsi": 46.153846153846196,
-        "volume_ratio": 2.9768578864313175,
-        "distance_ema20": -0.7853000470783966,
-        "range_position": 0.27777777777777757,
-        "price": 0.0455
-      },
-      "hypotheses": {
-        "BULLISH": {
-          "analogues": 80,
-          "forward": {
-            "6": {
-              "samples": 80,
-              "hit_rate": 0.4,
-              "mean_signed_return": -0.3438
-            },
-            "12": {
-              "samples": 80,
-              "hit_rate": 0.55,
-              "mean_signed_return": -0.1779
-            },
-            "24": {
-              "samples": 80,
-              "hit_rate": 0.575,
-              "mean_signed_return": -0.4822
-            },
-            "predictivity": {
-              "minimum_events": 30,
-              "audits": [
-                {
-                  "feature": "trend_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5652,
-                    "mean_signed_return": 0.522
-                  },
-                  "conditional": {
-                    "samples": 409,
-                    "hit_rate": 0.5134,
-                    "mean_signed_return": 0.5168
-                  },
-                  "lift": -0.0518,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "momentum_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5652,
-                    "mean_signed_return": 0.522
-                  },
-                  "conditional": {
-                    "samples": 306,
-                    "hit_rate": 0.5948,
-                    "mean_signed_return": 1.2355
-                  },
-                  "lift": 0.0296,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "volume_expansion",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5652,
-                    "mean_signed_return": 0.522
-                  },
-                  "conditional": {
-                    "samples": 155,
-                    "hit_rate": 0.5677,
-                    "mean_signed_return": 0.4404
-                  },
-                  "lift": 0.0025,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "rsi_not_extreme",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5652,
-                    "mean_signed_return": 0.522
-                  },
-                  "conditional": {
-                    "samples": 500,
-                    "hit_rate": 0.552,
-                    "mean_signed_return": 0.2983
-                  },
-                  "lift": -0.0132,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "near_ema20",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5652,
-                    "mean_signed_return": 0.522
-                  },
-                  "conditional": {
-                    "samples": 564,
-                    "hit_rate": 0.5585,
-                    "mean_signed_return": 0.4475
-                  },
-                  "lift": -0.0067,
-                  "eligible": true,
-                  "predictive": false
-                }
-              ],
-              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
-              "trusted_features": [],
-              "candidate_features": []
-            }
-          }
-        },
-        "BEARISH": {
-          "analogues": 80,
-          "forward": {
-            "6": {
-              "samples": 80,
-              "hit_rate": 0.5375,
-              "mean_signed_return": 0.3438
-            },
-            "12": {
-              "samples": 80,
-              "hit_rate": 0.425,
-              "mean_signed_return": 0.1779
-            },
-            "24": {
-              "samples": 80,
-              "hit_rate": 0.4125,
-              "mean_signed_return": 0.4822
-            },
-            "predictivity": {
-              "minimum_events": 30,
-              "audits": [
-                {
-                  "feature": "trend_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.3983,
-                    "mean_signed_return": -0.522
-                  },
-                  "conditional": {
-                    "samples": 166,
-                    "hit_rate": 0.2831,
-                    "mean_signed_return": -0.535
-                  },
-                  "lift": -0.1152,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "momentum_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.3983,
-                    "mean_signed_return": -0.522
-                  },
-                  "conditional": {
-                    "samples": 234,
-                    "hit_rate": 0.4444,
-                    "mean_signed_return": 0.438
-                  },
-                  "lift": 0.0461,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "volume_expansion",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.3983,
-                    "mean_signed_return": -0.522
-                  },
-                  "conditional": {
-                    "samples": 155,
-                    "hit_rate": 0.4065,
-                    "mean_signed_return": -0.4404
-                  },
-                  "lift": 0.0082,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "rsi_not_extreme",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.3983,
-                    "mean_signed_return": -0.522
-                  },
-                  "conditional": {
-                    "samples": 532,
-                    "hit_rate": 0.3816,
-                    "mean_signed_return": -0.8879
-                  },
-                  "lift": -0.0167,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "near_ema20",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.3983,
-                    "mean_signed_return": -0.522
-                  },
-                  "conditional": {
-                    "samples": 564,
-                    "hit_rate": 0.4043,
-                    "mean_signed_return": -0.4475
-                  },
-                  "lift": 0.006,
-                  "eligible": true,
-                  "predictive": false
-                }
-              ],
-              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
-              "trusted_features": [],
-              "candidate_features": []
-            }
-          }
-        }
-      },
-      "decision": "WAIT",
-      "decision_rule": "WAIT unless competing sides separate by >5pp average analogue hit rate; historical feature audits are exploratory associations, not out-of-sample proof.",
-      "as_of": "2026-12-27T01:00:00+00:00",
-      "market_data_provenance": {
-        "provider": "Binance Spot Market Data API",
-        "endpoint": "https://data-api.binance.vision/api/v3/klines",
-        "instrument": "KERNELUSDT",
-        "interval": "1h",
-        "closed_candle_open_time": "2026-12-27T00:00:00+00:00",
-        "closed_candle_as_of": "2026-12-27T01:00:00+00:00",
-        "retrieved_at": "2026-12-27T01:57:52.483893+00:00",
-        "source_policy": "closed_1h_only",
-        "strategy_spec_sha256": "dfad3807da4cbb71ed10edadc1dbb0665f1c6dc75326bf27fa1dc0182b7b130f"
-      }
-    },
-    {
-      "status": "READY",
-      "symbol": "MUBARAK",
+      "symbol": "COOKIE",
       "regime": "TREND_DOWN",
       "current_features": {
         "trend": -1,
-        "momentum": -1.6532103037293355,
-        "rsi": 26.136363636363313,
-        "volume_ratio": 3.0707707141615534,
-        "distance_ema20": -1.5279320145948794,
-        "range_position": 0.07999999999999667,
-        "price": 0.02558
+        "momentum": -1.3293943870014702,
+        "rsi": 29.268292682926855,
+        "volume_ratio": 1.3761673240417045,
+        "distance_ema20": -1.5308516778100079,
+        "range_position": 0.03846153846154013,
+        "price": 0.00668
       },
       "hypotheses": {
         "BULLISH": {
@@ -2241,18 +2738,18 @@
           "forward": {
             "6": {
               "samples": 80,
-              "hit_rate": 0.6,
-              "mean_signed_return": 0.4697
+              "hit_rate": 0.4875,
+              "mean_signed_return": -0.3084
             },
             "12": {
               "samples": 80,
-              "hit_rate": 0.55,
-              "mean_signed_return": 0.6229
+              "hit_rate": 0.325,
+              "mean_signed_return": -0.6308
             },
             "24": {
               "samples": 80,
-              "hit_rate": 0.7375,
-              "mean_signed_return": 1.8697
+              "hit_rate": 0.3125,
+              "mean_signed_return": -1.6634
             },
             "predictivity": {
               "minimum_events": 30,
@@ -2261,663 +2758,63 @@
                   "feature": "trend_aligned",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.5061,
-                    "mean_signed_return": 0.6282
+                    "hit_rate": 0.44,
+                    "mean_signed_return": -0.3152
                   },
                   "conditional": {
-                    "samples": 317,
-                    "hit_rate": 0.3375,
-                    "mean_signed_return": -1.2767
+                    "samples": 238,
+                    "hit_rate": 0.5336,
+                    "mean_signed_return": 0.5917
                   },
-                  "lift": -0.1686,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "momentum_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5061,
-                    "mean_signed_return": 0.6282
-                  },
-                  "conditional": {
-                    "samples": 281,
-                    "hit_rate": 0.4662,
-                    "mean_signed_return": 0.7097
-                  },
-                  "lift": -0.0399,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "volume_expansion",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5061,
-                    "mean_signed_return": 0.6282
-                  },
-                  "conditional": {
-                    "samples": 155,
-                    "hit_rate": 0.5161,
-                    "mean_signed_return": 0.6967
-                  },
-                  "lift": 0.01,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "rsi_not_extreme",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5061,
-                    "mean_signed_return": 0.6282
-                  },
-                  "conditional": {
-                    "samples": 510,
-                    "hit_rate": 0.5314,
-                    "mean_signed_return": 0.5549
-                  },
-                  "lift": 0.0253,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "near_ema20",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.5061,
-                    "mean_signed_return": 0.6282
-                  },
-                  "conditional": {
-                    "samples": 529,
-                    "hit_rate": 0.4934,
-                    "mean_signed_return": 0.2228
-                  },
-                  "lift": -0.0127,
-                  "eligible": true,
-                  "predictive": false
-                }
-              ],
-              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
-              "trusted_features": [],
-              "candidate_features": []
-            }
-          }
-        },
-        "BEARISH": {
-          "analogues": 80,
-          "forward": {
-            "6": {
-              "samples": 80,
-              "hit_rate": 0.4,
-              "mean_signed_return": -0.4697
-            },
-            "12": {
-              "samples": 80,
-              "hit_rate": 0.45,
-              "mean_signed_return": -0.6229
-            },
-            "24": {
-              "samples": 80,
-              "hit_rate": 0.2625,
-              "mean_signed_return": -1.8697
-            },
-            "predictivity": {
-              "minimum_events": 30,
-              "audits": [
-                {
-                  "feature": "trend_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4904,
-                    "mean_signed_return": -0.6282
-                  },
-                  "conditional": {
-                    "samples": 258,
-                    "hit_rate": 0.2829,
-                    "mean_signed_return": -2.9688
-                  },
-                  "lift": -0.2075,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "momentum_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4904,
-                    "mean_signed_return": -0.6282
-                  },
-                  "conditional": {
-                    "samples": 290,
-                    "hit_rate": 0.4483,
-                    "mean_signed_return": -0.5653
-                  },
-                  "lift": -0.0421,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "volume_expansion",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4904,
-                    "mean_signed_return": -0.6282
-                  },
-                  "conditional": {
-                    "samples": 155,
-                    "hit_rate": 0.4839,
-                    "mean_signed_return": -0.6967
-                  },
-                  "lift": -0.0065,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "rsi_not_extreme",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4904,
-                    "mean_signed_return": -0.6282
-                  },
-                  "conditional": {
-                    "samples": 513,
-                    "hit_rate": 0.5068,
-                    "mean_signed_return": -0.5079
-                  },
-                  "lift": 0.0164,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "near_ema20",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4904,
-                    "mean_signed_return": -0.6282
-                  },
-                  "conditional": {
-                    "samples": 529,
-                    "hit_rate": 0.5028,
-                    "mean_signed_return": -0.2228
-                  },
-                  "lift": 0.0124,
-                  "eligible": true,
-                  "predictive": false
-                }
-              ],
-              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
-              "trusted_features": [],
-              "candidate_features": []
-            }
-          }
-        }
-      },
-      "decision": "BULLISH",
-      "decision_rule": "WAIT unless competing sides separate by >5pp average analogue hit rate; historical feature audits are exploratory associations, not out-of-sample proof.",
-      "as_of": "2026-12-27T01:00:00+00:00",
-      "market_data_provenance": {
-        "provider": "Binance Spot Market Data API",
-        "endpoint": "https://data-api.binance.vision/api/v3/klines",
-        "instrument": "MUBARAKUSDT",
-        "interval": "1h",
-        "closed_candle_open_time": "2026-12-27T00:00:00+00:00",
-        "closed_candle_as_of": "2026-12-27T01:00:00+00:00",
-        "retrieved_at": "2026-12-27T01:57:53.751937+00:00",
-        "source_policy": "closed_1h_only",
-        "strategy_spec_sha256": "dfad3807da4cbb71ed10edadc1dbb0665f1c6dc75326bf27fa1dc0182b7b130f"
-      }
-    },
-    {
-      "status": "READY",
-      "symbol": "MBL",
-      "regime": "HIGH_FLOW",
-      "current_features": {
-        "trend": 1,
-        "momentum": -0.379506641366234,
-        "rsi": 44.44444444444431,
-        "volume_ratio": 3.5596324991647914,
-        "distance_ema20": 0.20266201348670965,
-        "range_position": 0.4374999999999983,
-        "price": 0.000525
-      },
-      "hypotheses": {
-        "BULLISH": {
-          "analogues": 80,
-          "forward": {
-            "6": {
-              "samples": 80,
-              "hit_rate": 0.5375,
-              "mean_signed_return": 0.187
-            },
-            "12": {
-              "samples": 80,
-              "hit_rate": 0.4375,
-              "mean_signed_return": 0.3267
-            },
-            "24": {
-              "samples": 80,
-              "hit_rate": 0.55,
-              "mean_signed_return": 0.3451
-            },
-            "predictivity": {
-              "minimum_events": 30,
-              "audits": [
-                {
-                  "feature": "trend_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4939,
-                    "mean_signed_return": -0.2328
-                  },
-                  "conditional": {
-                    "samples": 339,
-                    "hit_rate": 0.4956,
-                    "mean_signed_return": 0.1471
-                  },
-                  "lift": 0.0017,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "momentum_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4939,
-                    "mean_signed_return": -0.2328
-                  },
-                  "conditional": {
-                    "samples": 270,
-                    "hit_rate": 0.4963,
-                    "mean_signed_return": -0.017
-                  },
-                  "lift": 0.0024,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "volume_expansion",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4939,
-                    "mean_signed_return": -0.2328
-                  },
-                  "conditional": {
-                    "samples": 125,
-                    "hit_rate": 0.48,
-                    "mean_signed_return": -0.229
-                  },
-                  "lift": -0.0139,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "rsi_not_extreme",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4939,
-                    "mean_signed_return": -0.2328
-                  },
-                  "conditional": {
-                    "samples": 520,
-                    "hit_rate": 0.4942,
-                    "mean_signed_return": -0.2702
-                  },
-                  "lift": 0.0003,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "near_ema20",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4939,
-                    "mean_signed_return": -0.2328
-                  },
-                  "conditional": {
-                    "samples": 568,
-                    "hit_rate": 0.4947,
-                    "mean_signed_return": -0.244
-                  },
-                  "lift": 0.0008,
-                  "eligible": true,
-                  "predictive": false
-                }
-              ],
-              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
-              "trusted_features": [],
-              "candidate_features": []
-            }
-          }
-        },
-        "BEARISH": {
-          "analogues": 80,
-          "forward": {
-            "6": {
-              "samples": 80,
-              "hit_rate": 0.3625,
-              "mean_signed_return": -0.187
-            },
-            "12": {
-              "samples": 80,
-              "hit_rate": 0.475,
-              "mean_signed_return": -0.3267
-            },
-            "24": {
-              "samples": 80,
-              "hit_rate": 0.4,
-              "mean_signed_return": -0.3451
-            },
-            "predictivity": {
-              "minimum_events": 30,
-              "audits": [
-                {
-                  "feature": "trend_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4591,
-                    "mean_signed_return": 0.2328
-                  },
-                  "conditional": {
-                    "samples": 236,
-                    "hit_rate": 0.4831,
-                    "mean_signed_return": 0.7785
-                  },
-                  "lift": 0.024,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "momentum_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4591,
-                    "mean_signed_return": 0.2328
-                  },
-                  "conditional": {
-                    "samples": 266,
-                    "hit_rate": 0.485,
-                    "mean_signed_return": 0.4946
-                  },
-                  "lift": 0.0259,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "volume_expansion",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4591,
-                    "mean_signed_return": 0.2328
-                  },
-                  "conditional": {
-                    "samples": 125,
-                    "hit_rate": 0.472,
-                    "mean_signed_return": 0.229
-                  },
-                  "lift": 0.0129,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "rsi_not_extreme",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4591,
-                    "mean_signed_return": 0.2328
-                  },
-                  "conditional": {
-                    "samples": 524,
-                    "hit_rate": 0.4561,
-                    "mean_signed_return": 0.2009
-                  },
-                  "lift": -0.003,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "near_ema20",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4591,
-                    "mean_signed_return": 0.2328
-                  },
-                  "conditional": {
-                    "samples": 568,
-                    "hit_rate": 0.4595,
-                    "mean_signed_return": 0.244
-                  },
-                  "lift": 0.0004,
-                  "eligible": true,
-                  "predictive": false
-                }
-              ],
-              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
-              "trusted_features": [],
-              "candidate_features": []
-            }
-          }
-        }
-      },
-      "decision": "BULLISH",
-      "decision_rule": "WAIT unless competing sides separate by >5pp average analogue hit rate; historical feature audits are exploratory associations, not out-of-sample proof.",
-      "as_of": "2026-12-27T01:00:00+00:00",
-      "market_data_provenance": {
-        "provider": "Binance Spot Market Data API",
-        "endpoint": "https://data-api.binance.vision/api/v3/klines",
-        "instrument": "MBLUSDT",
-        "interval": "1h",
-        "closed_candle_open_time": "2026-12-27T00:00:00+00:00",
-        "closed_candle_as_of": "2026-12-27T01:00:00+00:00",
-        "retrieved_at": "2026-12-27T01:57:55.041968+00:00",
-        "source_policy": "closed_1h_only",
-        "strategy_spec_sha256": "dfad3807da4cbb71ed10edadc1dbb0665f1c6dc75326bf27fa1dc0182b7b130f"
-      }
-    },
-    {
-      "status": "READY",
-      "symbol": "HIVE",
-      "regime": "HIGH_FLOW",
-      "current_features": {
-        "trend": 1,
-        "momentum": -0.3424657534246589,
-        "rsi": 50.0,
-        "volume_ratio": 3.6781982261610495,
-        "distance_ema20": -0.01925698944452714,
-        "range_position": 0.5454545454545452,
-        "price": 0.0291
-      },
-      "hypotheses": {
-        "BULLISH": {
-          "analogues": 80,
-          "forward": {
-            "6": {
-              "samples": 80,
-              "hit_rate": 0.375,
-              "mean_signed_return": -0.1122
-            },
-            "12": {
-              "samples": 80,
-              "hit_rate": 0.45,
-              "mean_signed_return": -0.0679
-            },
-            "24": {
-              "samples": 80,
-              "hit_rate": 0.45,
-              "mean_signed_return": -0.3719
-            },
-            "predictivity": {
-              "minimum_events": 30,
-              "audits": [
-                {
-                  "feature": "trend_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4974,
-                    "mean_signed_return": -0.5528
-                  },
-                  "conditional": {
-                    "samples": 290,
-                    "hit_rate": 0.4931,
-                    "mean_signed_return": -0.2398
-                  },
-                  "lift": -0.0043,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "momentum_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4974,
-                    "mean_signed_return": -0.5528
-                  },
-                  "conditional": {
-                    "samples": 247,
-                    "hit_rate": 0.5263,
-                    "mean_signed_return": 0.1298
-                  },
-                  "lift": 0.0289,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "volume_expansion",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4974,
-                    "mean_signed_return": -0.5528
-                  },
-                  "conditional": {
-                    "samples": 139,
-                    "hit_rate": 0.3381,
-                    "mean_signed_return": -1.4272
-                  },
-                  "lift": -0.1593,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "rsi_not_extreme",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4974,
-                    "mean_signed_return": -0.5528
-                  },
-                  "conditional": {
-                    "samples": 522,
-                    "hit_rate": 0.4981,
-                    "mean_signed_return": -0.6395
-                  },
-                  "lift": 0.0007,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "near_ema20",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4974,
-                    "mean_signed_return": -0.5528
-                  },
-                  "conditional": {
-                    "samples": 558,
-                    "hit_rate": 0.5018,
-                    "mean_signed_return": -0.5495
-                  },
-                  "lift": 0.0044,
-                  "eligible": true,
-                  "predictive": false
-                }
-              ],
-              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
-              "trusted_features": [],
-              "candidate_features": []
-            }
-          }
-        },
-        "BEARISH": {
-          "analogues": 80,
-          "forward": {
-            "6": {
-              "samples": 80,
-              "hit_rate": 0.5125,
-              "mean_signed_return": 0.1122
-            },
-            "12": {
-              "samples": 80,
-              "hit_rate": 0.5,
-              "mean_signed_return": 0.0679
-            },
-            "24": {
-              "samples": 80,
-              "hit_rate": 0.5,
-              "mean_signed_return": 0.3719
-            },
-            "predictivity": {
-              "minimum_events": 30,
-              "audits": [
-                {
-                  "feature": "trend_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4591,
-                    "mean_signed_return": 0.5528
-                  },
-                  "conditional": {
-                    "samples": 285,
-                    "hit_rate": 0.4526,
-                    "mean_signed_return": 0.8714
-                  },
-                  "lift": -0.0065,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "momentum_aligned",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4591,
-                    "mean_signed_return": 0.5528
-                  },
-                  "conditional": {
-                    "samples": 273,
-                    "hit_rate": 0.5055,
-                    "mean_signed_return": 1.1641
-                  },
-                  "lift": 0.0464,
-                  "eligible": true,
-                  "predictive": false
-                },
-                {
-                  "feature": "volume_expansion",
-                  "base": {
-                    "samples": 575,
-                    "hit_rate": 0.4591,
-                    "mean_signed_return": 0.5528
-                  },
-                  "conditional": {
-                    "samples": 139,
-                    "hit_rate": 0.6115,
-                    "mean_signed_return": 1.4272
-                  },
-                  "lift": 0.1524,
+                  "lift": 0.0936,
                   "eligible": true,
                   "predictive": true
                 },
                 {
+                  "feature": "momentum_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.44,
+                    "mean_signed_return": -0.3152
+                  },
+                  "conditional": {
+                    "samples": 260,
+                    "hit_rate": 0.5769,
+                    "mean_signed_return": 0.9564
+                  },
+                  "lift": 0.1369,
+                  "eligible": true,
+                  "predictive": true
+                },
+                {
+                  "feature": "volume_expansion",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.44,
+                    "mean_signed_return": -0.3152
+                  },
+                  "conditional": {
+                    "samples": 141,
+                    "hit_rate": 0.383,
+                    "mean_signed_return": -1.3747
+                  },
+                  "lift": -0.057,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
                   "feature": "rsi_not_extreme",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.4591,
-                    "mean_signed_return": 0.5528
+                    "hit_rate": 0.44,
+                    "mean_signed_return": -0.3152
                   },
                   "conditional": {
-                    "samples": 503,
-                    "hit_rate": 0.4433,
-                    "mean_signed_return": 0.3649
+                    "samples": 509,
+                    "hit_rate": 0.4165,
+                    "mean_signed_return": -0.5349
                   },
-                  "lift": -0.0158,
+                  "lift": -0.0235,
                   "eligible": true,
                   "predictive": false
                 },
@@ -2925,15 +2822,15 @@
                   "feature": "near_ema20",
                   "base": {
                     "samples": 575,
-                    "hit_rate": 0.4591,
-                    "mean_signed_return": 0.5528
+                    "hit_rate": 0.44,
+                    "mean_signed_return": -0.3152
                   },
                   "conditional": {
-                    "samples": 558,
-                    "hit_rate": 0.4534,
-                    "mean_signed_return": 0.5495
+                    "samples": 544,
+                    "hit_rate": 0.4375,
+                    "mean_signed_return": -0.4173
                   },
-                  "lift": -0.0057,
+                  "lift": -0.0025,
                   "eligible": true,
                   "predictive": false
                 }
@@ -2941,6 +2838,119 @@
               "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
               "trusted_features": [],
               "candidate_features": [
+                "trend_aligned",
+                "momentum_aligned"
+              ]
+            }
+          }
+        },
+        "BEARISH": {
+          "analogues": 80,
+          "forward": {
+            "6": {
+              "samples": 80,
+              "hit_rate": 0.45,
+              "mean_signed_return": 0.3084
+            },
+            "12": {
+              "samples": 80,
+              "hit_rate": 0.65,
+              "mean_signed_return": 0.6308
+            },
+            "24": {
+              "samples": 80,
+              "hit_rate": 0.6875,
+              "mean_signed_return": 1.6634
+            },
+            "predictivity": {
+              "minimum_events": 30,
+              "audits": [
+                {
+                  "feature": "trend_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5496,
+                    "mean_signed_return": 0.3152
+                  },
+                  "conditional": {
+                    "samples": 337,
+                    "hit_rate": 0.6142,
+                    "mean_signed_return": 0.9556
+                  },
+                  "lift": 0.0646,
+                  "eligible": true,
+                  "predictive": true
+                },
+                {
+                  "feature": "momentum_aligned",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5496,
+                    "mean_signed_return": 0.3152
+                  },
+                  "conditional": {
+                    "samples": 290,
+                    "hit_rate": 0.669,
+                    "mean_signed_return": 1.4239
+                  },
+                  "lift": 0.1194,
+                  "eligible": true,
+                  "predictive": true
+                },
+                {
+                  "feature": "volume_expansion",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5496,
+                    "mean_signed_return": 0.3152
+                  },
+                  "conditional": {
+                    "samples": 141,
+                    "hit_rate": 0.617,
+                    "mean_signed_return": 1.3747
+                  },
+                  "lift": 0.0674,
+                  "eligible": true,
+                  "predictive": true
+                },
+                {
+                  "feature": "rsi_not_extreme",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5496,
+                    "mean_signed_return": 0.3152
+                  },
+                  "conditional": {
+                    "samples": 495,
+                    "hit_rate": 0.5152,
+                    "mean_signed_return": 0.0454
+                  },
+                  "lift": -0.0344,
+                  "eligible": true,
+                  "predictive": false
+                },
+                {
+                  "feature": "near_ema20",
+                  "base": {
+                    "samples": 575,
+                    "hit_rate": 0.5496,
+                    "mean_signed_return": 0.3152
+                  },
+                  "conditional": {
+                    "samples": 544,
+                    "hit_rate": 0.5515,
+                    "mean_signed_return": 0.4173
+                  },
+                  "lift": 0.0019,
+                  "eligible": true,
+                  "predictive": false
+                }
+              ],
+              "validation_type": "FULL_HISTORY_CONDITIONAL_ASSOCIATION_NOT_OUT_OF_SAMPLE",
+              "trusted_features": [],
+              "candidate_features": [
+                "trend_aligned",
+                "momentum_aligned",
                 "volume_expansion"
               ]
             }
@@ -2949,15 +2959,15 @@
       },
       "decision": "BEARISH",
       "decision_rule": "WAIT unless competing sides separate by >5pp average analogue hit rate; historical feature audits are exploratory associations, not out-of-sample proof.",
-      "as_of": "2026-12-27T01:00:00+00:00",
+      "as_of": "2026-12-27T06:00:00+00:00",
       "market_data_provenance": {
         "provider": "Binance Spot Market Data API",
         "endpoint": "https://data-api.binance.vision/api/v3/klines",
-        "instrument": "HIVEUSDT",
+        "instrument": "COOKIEUSDT",
         "interval": "1h",
-        "closed_candle_open_time": "2026-12-27T00:00:00+00:00",
-        "closed_candle_as_of": "2026-12-27T01:00:00+00:00",
-        "retrieved_at": "2026-12-27T01:57:56.307962+00:00",
+        "closed_candle_open_time": "2026-12-27T05:00:00+00:00",
+        "closed_candle_as_of": "2026-12-27T06:00:00+00:00",
+        "retrieved_at": "2026-12-27T06:16:12.652788+00:00",
         "source_policy": "closed_1h_only",
         "strategy_spec_sha256": "dfad3807da4cbb71ed10edadc1dbb0665f1c6dc75326bf27fa1dc0182b7b130f"
       }
